@@ -10,7 +10,7 @@ var STOP = new RegExp('^(?:'+('a an the and or of to in on at near with for from
  'around about between max maximum min minimum least up upto per year yearly month annual aed usd sar qar bhd omr kwd dollar dollars dirham dirhams '+
  'million thousand rated rating ratings fee fees tuition price prices priced cost costs curriculum curricula language languages teach teaches teaching taught '+
  'school schools project projects development developments community communities property properties real estate new gulf gcc middle east area areas city cities '+
- 'country countries type types status handover delivery delivered lowest highest sorted option options recommend suggestions suggest').split(' ').join('|')+')$');
+ 'country countries type types status handover delivery delivered lowest highest sorted option options recommend suggestions suggest something anything everything stuff things thing').split(' ').join('|')+')$');
 
 /* ---- shared parsing helpers ---- */
 var MULT = {k:1e3,thousand:1e3,m:1e6,mn:1e6,million:1e6,b:1e9,billion:1e9};
@@ -44,6 +44,7 @@ function parseMoney(q){
 function take(q, re){ var m=q.match(re); return m ? {hit:m, rest:q.replace(re,' ')} : null; }
 function tokens(rest){ return rest.split(/[^a-z0-9\u0600-\u06ff'\-]+/).filter(function(t){ return t && t.length>1 && !STOP.test(t) && !/^(in|and|of|or)$/.test(t); }); }
 function stem(t){ return t.replace(/'s$/,'').replace(/ies$/,'y').replace(/s$/,''); }
+function wordRe(w){ var b=stem(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return new RegExp('(?:^|[^a-z0-9])'+b+'(?:s|es|ies|y)?(?![a-z0-9])'); }
 function fmtN(n){ return Math.round(n).toLocaleString('en-US'); }
 
 /* ---- UI ---- */
@@ -73,7 +74,7 @@ var CSS = [
 '.inf-form button{flex:none;font:inherit;font-weight:700;border:0;border-radius:999px;padding:0 16px;background:linear-gradient(135deg,#6A3DF0,#E5447F 60%,#FF8A3D);color:#fff;cursor:pointer}',
 '.inf-foot{padding:5px 12px 8px;text-align:center;font-size:11.5px;color:#7a808c;background:#fff}',
 '@media (max-width:640px){.inf-btn{right:12px;bottom:12px;width:56px;height:56px;padding:0;justify-content:center}.inf-btn img{width:42px}.inf-btn .inf-lbl{display:none}',
-' .inf-btn.inf-up{bottom:84px}.inf-panel{left:8px;right:8px;width:auto;max-width:none;bottom:8px;height:min(78vh,calc(100vh - 24px));height:min(78dvh,calc(100dvh - 24px))}.inf-btn.inf-hide{display:none}}',
+'.inf-panel{left:8px;right:8px;width:auto;max-width:none;bottom:8px;height:min(78vh,calc(100vh - 24px));height:min(78dvh,calc(100dvh - 24px))}.inf-btn.inf-hide{display:none}}',
 '@media (prefers-reduced-motion:reduce){.inf-btn{transition:none}}'
 ].join('\n');
 
@@ -81,7 +82,7 @@ function boot(SITE){
   var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
   var btn=document.createElement('button'); btn.type='button'; btn.className='inf-btn'; btn.setAttribute('aria-label','Ask Infinitle, the assistant'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','inf-panel');
   btn.innerHTML='<img src="assets/img/infinitle-logo.svg" alt="" width="46" height="32"><span class="inf-lbl">Ask Infinitle</span>';
-  var pan=document.createElement('section'); pan.className='inf-panel'; pan.id='inf-panel'; pan.setAttribute('role','dialog'); pan.setAttribute('aria-label','Infinitle assistant');
+  var pan=document.createElement('div'); pan.className='inf-panel'; pan.id='inf-panel'; pan.setAttribute('role','dialog'); pan.setAttribute('aria-label','Infinitle assistant');
   pan.innerHTML='<div class="inf-head"><div class="inf-logo"><img src="assets/img/infinitle-logo.svg" alt="" width="42" height="29"></div><div><b>Infinitle</b><small>'+esc(SITE.tagline)+'</small></div><button type="button" class="inf-x" aria-label="Close assistant">&times;</button></div>'+
    '<div class="inf-log" role="log" aria-live="polite"></div>'+
    '<form class="inf-form" autocomplete="off"><input type="text" name="q" placeholder="'+esc(SITE.placeholder)+'" aria-label="Ask Infinitle a question" maxlength="200"><button type="submit">Ask</button></form>'+
@@ -113,7 +114,7 @@ function boot(SITE){
   }
   /* lift the button above this site's fixed compare bar on small screens */
   var bar=document.querySelector('.compare-bar,.tray');
-  if(bar && window.MutationObserver){ var sync=function(){ btn.classList.toggle('inf-up', bar.classList.contains('show')); }; new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['class']}); sync(); }
+  if(bar && window.MutationObserver){ var sync=function(){ var up=bar.classList.contains('show') && window.matchMedia('(max-width:640px)').matches; btn.style.bottom= up ? (bar.offsetHeight+28)+'px' : ''; }; new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',sync); sync(); }
 }
 window.__infinitleBoot = boot;
 /* ---- GulfProperty.ae adapter ---- */
@@ -198,7 +199,7 @@ function answer(raw,D){
   if(f.hy){ pool=pool.filter(function(p){ var y=years(p); if(!y.length){ noDate++; return false; } return f.hdir==='le'? Math.min.apply(null,y)<=f.hy : f.hdir==='ge'? Math.max.apply(null,y)>=f.hy : y.indexOf(f.hy)>=0; }); }
   var used=[],ignored=[];
   function hay(p){ return p._h||(p._h=(p.name+' '+(p.area||'')+' '+p.city+' '+p.developer+' '+(p.note||'')).toLowerCase()); }
-  toks.forEach(function(w){ var sw=stem(w); var next=pool.filter(function(p){ return hay(p).indexOf(sw)>=0; }); if(next.length){ pool=next; used.push(w); } else ignored.push(w); });
+  toks.forEach(function(w){ var re=wordRe(w); var next=pool.filter(function(p){ return re.test(hay(p)); }); if(next.length){ pool=next; used.push(w); } else ignored.push(w); });
   if(toks.length && !used.length && !structured) return {html:'<p>I couldn&rsquo;t find a development matching &ldquo;'+esc(raw)+'&rdquo; in our directory. Try a country, city, developer or property type, or use the filters on the directory page.</p><a class="inf-all" href="index.html#directory">Open the directory filters &rarr;</a>'};
   if(used.length) chips.push('Mentions: '+used.join(', '));
   if(!pool.length){
@@ -217,7 +218,7 @@ function answer(raw,D){
   var n=pool.length, top=pool.slice(0,5);
   var html=intHtml(chips)+'<p>I found <b>'+n+'</b> development'+(n>1?'s':'')+' in the directory'+(n>5?'. Here are the top 5:':':')+'</p>';
   top.forEach(function(p){
-    var bits=[[p.area,p.city,p.country].filter(Boolean).join(', '), p.developer, p.types.join(', '), p.status||'Status not published', p.price_from? 'From '+money(p):'Price not published'];
+    var loc=[]; [p.area,p.city,p.country].forEach(function(x){ if(x && loc.join(', ').toLowerCase().indexOf(x.toLowerCase())<0) loc.push(x); }); var bits=[loc.join(', '), p.developer, p.types.join(', '), p.status||'Status not published', p.price_from? 'From '+money(p):'Price not published'];
     if(p.handover) bits.push('Handover '+p.handover);
     html+='<a class="inf-res" href="project.html?id='+encodeURIComponent(p.id)+'"><b>'+esc(p.name)+'</b><span>'+esc(bits.join(' · '))+'</span></a>';
   });
@@ -244,7 +245,7 @@ var SITE={
   tagline:'Middle East answer engine · property',
   placeholder:'Ask about Gulf developments…',
   intro:'Hi, I\u2019m Infinitle, the Middle East\u2019s answer engine and part of the Infinitle network. Ask me about new developments across the Gulf and I\u2019ll find matches from our sourced directory.',
-  examples:['Off-plan villas in Dubai under $2M','Apartments by Emaar','Ready projects in Doha','Handover by 2027 in Riyadh'],
+  examples:['Off-plan villas in Dubai under $2M','Apartments by Emaar','Ready apartments in Doha','Handover by 2028 in Dubai'],
   dataUrl:'data/projects.json', prepare:prepare, answer:answer
 };
 function go(){ window.__infinitleBoot(SITE); }
