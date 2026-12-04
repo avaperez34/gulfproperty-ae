@@ -58,3 +58,6 @@ const GP = (() => {
   document.addEventListener('DOMContentLoaded', menu);
   return {load, esc, money, priceHTML, usd, handoverHTML, statusBadge, statusClass, isOffplan, isReady, art, card, compareList, setCompare, toggleCompare, updateNavCount, COUNTRIES, CC, BANDS};
 })();
+
+/* Infinitle assistant (loads the in-browser chat widget) */
+(function(){var s=document.createElement('script');s.src='assets/js/infinitle.js';s.defer=true;document.head.appendChild(s);})();
