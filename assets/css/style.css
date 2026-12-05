@@ -164,3 +164,19 @@ section{padding:80px 0}
 .site-footer .network a{display:inline-flex;align-items:center;gap:10px;margin:0;color:var(--gold);font-weight:500;font-size:13.5px;line-height:1.35;flex-wrap:wrap;text-decoration:none}
 .site-footer .network a:hover{color:#F3E6CC;text-decoration:none}
 .site-footer .network img{width:36px;height:auto;background:#fff;border-radius:8px;padding:3px 4px;flex:none}
+
+/* Infinitle network strip — shared across the six sites. */
+.site-footer .inf-net{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:16px;clear:both}
+.site-footer .inf-net-label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px;opacity:.7;font-weight:600;color:inherit}
+.site-footer .inf-net-list{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0;list-style:none;margin:0;padding:0}
+.site-footer .inf-net-list li{margin:0;padding:0}
+.site-footer .inf-net a,
+.site-footer .inf-net .inf-net-current{display:inline;margin:0 14px 8px 0;padding:0;white-space:nowrap;line-height:1.4;font-size:13.5px;background:none;border:0}
+.site-footer .inf-net a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+.site-footer .inf-net a:hover{color:#fff;text-decoration-color:currentColor}
+.site-footer .inf-net .inf-net-current{color:inherit;opacity:.95;font-weight:600;text-decoration:none;cursor:default}
+@media (max-width:640px){
+  .site-footer .inf-net{margin-top:22px;padding-top:14px}
+  .site-footer .inf-net a,
+  .site-footer .inf-net .inf-net-current{margin:0 12px 8px 0;white-space:normal}
+}

@@ -50,6 +50,26 @@
       <div class="panel note">Details are recorded only as published by the source linked above, checked on ${e(meta.generated)}. Prices and dates change; always confirm with the developer or a RERA/REGA-licensed broker before buying.</div>
     </aside>
   </div></section>`;
+  const pageUrl='https://gulfproperty.ae/project.html?id='+encodeURIComponent(p.id);
+  const CC={UAE:'AE','Saudi Arabia':'SA',Qatar:'QA',Bahrain:'BH',Kuwait:'KW',Oman:'OM'};
+  const types=(p.types||[]).map(x=>String(x).toLowerCase());
+  const apt=['apartments','penthouses','duplexes'];
+  const house=['villas','houses','townhouses','mansions','chalets','plots','branded residences'];
+  const hasApt=types.some(x=>apt.includes(x)), hasHouse=types.some(x=>house.includes(x));
+  const typ=(hasApt&&!hasHouse)?'ApartmentComplex':(hasHouse&&!hasApt)?'Residence':'Place';
+  const addr={'@type':'PostalAddress',addressCountry:CC[p.country]||p.country};
+  if(p.city) addr.addressLocality=p.city;
+  if(p.area) addr.addressRegion=p.area;
+  const ld={'@context':'https://schema.org','@type':typ,name:p.name,url:pageUrl,address:addr};
+  if(p.source) ld.sameAs=p.source;
+  const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+    {'@type':'ListItem','position':1,name:'Home',item:'https://gulfproperty.ae/'},
+    {'@type':'ListItem','position':2,name:p.country,item:'https://gulfproperty.ae/index.html?country='+encodeURIComponent(p.country)+'#directory'},
+    {'@type':'ListItem','position':3,name:p.city,item:'https://gulfproperty.ae/index.html?country='+encodeURIComponent(p.country)+'&city='+encodeURIComponent(p.city)+'#directory'},
+    {'@type':'ListItem','position':4,name:p.name,item:pageUrl}
+  ]};
+  function addLd(obj){ const sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(obj); document.head.appendChild(sc); }
+  addLd(ld); addLd(crumbs);
   const btn=document.getElementById('cmp-btn');
   const label=()=>btn.textContent = inCmp() ? '✓ Added to compare – view' : '+ Add to compare';
   btn.addEventListener('click',()=>{ if(inCmp()){ location.href='compare.html'; return; } if(GP.toggleCompare(p.id,true)) label(); });
