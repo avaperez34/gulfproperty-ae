@@ -180,3 +180,10 @@ section{padding:80px 0}
   .site-footer .inf-net a,
   .site-footer .inf-net .inf-net-current{margin:0 12px 8px 0;white-space:normal}
 }
+
+/* language switch (i18n_ar) */
+.lang-switch{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;margin-inline-start:14px;padding:6px 11px;background:#fff;color:#0E1726;border:1px solid rgba(14,23,38,.18);border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.lang-switch a{color:#0E1726!important;text-decoration:none;opacity:.65}.lang-switch a:hover{opacity:1;text-decoration:underline}
+.lang-switch [aria-current]{opacity:1}.lang-switch .sep{opacity:.45}
+@media (max-width:960px){.lang-switch{order:2;margin-inline-start:auto;margin-inline-end:10px;padding:5px 9px;font-size:12px}.menu-btn{order:3}.brand{min-width:0;flex-shrink:1}.brand img{max-width:100%;height:auto}}
+.lang-switch [lang=ar]{font-family:'IBM Plex Sans Arabic','Noto Kufi Arabic',system-ui,sans-serif;font-size:14px}
