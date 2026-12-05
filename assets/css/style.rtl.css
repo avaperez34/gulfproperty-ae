@@ -199,3 +199,4 @@ html[dir=rtl] body{font-feature-settings:normal}
 html[dir=rtl] *{letter-spacing:0!important}
 html[dir=rtl] a[href^="tel:"],html[dir=rtl] a[href^="mailto:"],html[dir=rtl] .ltr{direction:ltr;unicode-bidi:isolate}
 html[dir=rtl] .inf-net-list,html[dir=rtl] .network{direction:rtl}
+html[dir=rtl] .inf-legal,html[dir=rtl] .inf-contact{direction:rtl}
