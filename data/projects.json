@@ -1,16 +1,16 @@
 {
 "meta": {
 "generated": "2026-12-04",
-"count": 164,
+"count": 166,
 "by_country": {
-"UAE": 79,
+"UAE": 81,
 "Saudi Arabia": 28,
 "Qatar": 16,
 "Bahrain": 17,
 "Kuwait": 7,
 "Oman": 17
 },
-"with_price": 38,
+"with_price": 39,
 "with_handover": 28,
 "usd_rates": {
 "AED": 3.6725,
@@ -841,6 +841,26 @@
 "source_host": "emaar.com"
 },
 {
+"name": "Fairway Villas 2",
+"country": "UAE",
+"city": "Dubai",
+"area": "Emaar South",
+"developer": "Emaar Properties",
+"types": [
+"Villas"
+],
+"status": "Sales launched",
+"price_from": 3200000,
+"currency": "AED",
+"handover": "",
+"source": "https://www.emaar.com/en/properties/fairway-villas-2",
+"note": "3 and 4-bedroom villas and 4-bedroom golf suites beside the Emaar South golf course. Phase 2 launched by Emaar in December 2026.",
+"id": "fairway-villas-2",
+"price_usd": 871341,
+"band": "b2",
+"source_host": "emaar.com"
+},
+{
 "name": "Grand Polo Club & Resort",
 "country": "UAE",
 "city": "Dubai",
@@ -901,6 +921,27 @@
 "price_usd": null,
 "band": "np",
 "source_host": "arada.com"
+},
+{
+"name": "Lyvia by Palace",
+"country": "UAE",
+"city": "Dubai",
+"area": "Dubai Creek Harbour (Green Gate)",
+"developer": "Emaar Properties",
+"types": [
+"Apartments",
+"Townhouses"
+],
+"status": "Sales launched",
+"price_from": null,
+"currency": "",
+"handover": "",
+"source": "https://www.emaar.com/en/properties/lyvia-by-palace-at-dubai-creek-harbour",
+"note": "Palace-branded residences: 1, 2 and 3-bedroom apartments and 3-bedroom townhouses. Launched by Emaar on 13 Dec 2026.",
+"id": "lyvia-by-palace",
+"price_usd": null,
+"band": "np",
+"source_host": "emaar.com"
 },
 {
 "name": "Mercedes-Benz Places Binghatti City",
