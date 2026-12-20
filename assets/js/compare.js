@@ -8,7 +8,7 @@
       ['Property types',p=>p.types.map(t=>`<span class="pill">${e(t)}</span>`).join(' ')],['Status',p=>GP.statusBadge(p)],
       ['Starting price',p=>p.price_from?`<b>${e(GP.money(p))}</b><br><span class="price-usd">${GP.usd(p)}</span>`:'<span class="np">Not published</span>'],
       ['Handover',p=>GP.handoverHTML(p)],['Summary',p=>e(p.note)],['Source',p=>`<a href="${e(p.source)}" target="_blank" rel="noopener nofollow">${e(p.source_host)} ↗</a>`]];
-    root.innerHTML=`<div class="cmp-wrap"><table class="cmp"><thead><tr><th></th>${items.map(p=>`<th><a href="project.html?id=${p.id}" style="display:block;border-radius:10px;overflow:hidden;height:70px;position:relative">${GP.art(p)}</a><h3><a href="project.html?id=${p.id}" style="color:var(--ink)">${e(p.name)}</a></h3><button class="rm" data-rm="${p.id}">Remove</button></th>`).join('')}</tr></thead>
+    root.innerHTML=`<div class="cmp-wrap"><table class="cmp"><thead><tr><th></th>${items.map(p=>`<th><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}project/${p.id}.html" style="display:block;border-radius:10px;overflow:hidden;height:70px;position:relative">${GP.art(p)}</a><h3><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}project/${p.id}.html" style="color:var(--ink)">${e(p.name)}</a></h3><button class="rm" data-rm="${p.id}">Remove</button></th>`).join('')}</tr></thead>
       <tbody>${rows.map(([k,f])=>`<tr><th>${k}</th>${items.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       <p class="note" style="margin-top:14px">${items.length}/4 selected · <a href="index.html#directory">Add more projects</a> · US$ figures use the GCC currency pegs and are indicative only.</p>`;
   }

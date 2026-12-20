@@ -1,7 +1,7 @@
 /* Infinitle Arabic runtime: path shim + DOM translation for JS-rendered text. Loaded only on /ar/ pages. */
 (function(){
 'use strict';
-function fix(u){ return (typeof u==='string' && /^(data|assets)\//.test(u)) ? '../'+u : u; }
+function fix(u){ return (typeof u==='string' && /^(data|assets)\//.test(u)) ? '/'+u : u; }
 var of=window.fetch; if(of){ window.fetch=function(u,o){ return of.call(this, fix(u), o); }; }
 function fixNode(n){ if(!n||n.nodeType!==1) return;
   if((n.tagName==='SCRIPT'||n.tagName==='IMG') && n.getAttribute('src')) { var s=n.getAttribute('src'), f=fix(s); if(f!==s) n.setAttribute('src',f); }
@@ -26,9 +26,9 @@ var ATTRS=['placeholder','title','aria-label','alt'];
 function walk(root){
   if(root.nodeType===3){ var p=root.parentNode; if(p && !SKIP[p.nodeName] && !(p.closest && p.closest('[translate=no]'))){ var v=root.nodeValue, t=tr(v); if(t!==v) root.nodeValue=t; } return; }
   if(root.nodeType!==1 || SKIP[root.nodeName]) return;
-  if(root.nodeName==='IMG'){ var s=root.getAttribute('src'); if(s&&/^assets\//.test(s)) root.setAttribute('src','../'+s); }
+  if(root.nodeName==='IMG'){ var s=root.getAttribute('src'); if(s&&/^assets\//.test(s)) root.setAttribute('src','/'+s); }
   ATTRS.forEach(function(a){ var v=root.getAttribute&&root.getAttribute(a); if(v){ var t=tr(v); if(t!==v) root.setAttribute(a,t); } });
-  if(root.querySelectorAll) root.querySelectorAll('img[src^="assets/"]').forEach(function(im){ im.setAttribute('src','../'+im.getAttribute('src')); });
+  if(root.querySelectorAll) root.querySelectorAll('img[src^="assets/"]').forEach(function(im){ im.setAttribute('src','/'+im.getAttribute('src')); });
   var w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT), n;
   while((n=w.nextNode())){
     if(n.nodeType===1){ if(SKIP[n.nodeName]) continue; ATTRS.forEach(function(a){ var v=n.getAttribute(a); if(v){ var t=tr(v); if(t!==v) n.setAttribute(a,t); } }); }

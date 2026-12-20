@@ -1,9 +1,9 @@
 (async function(){
   const {projects, meta} = await GP.load();
-  const id = new URLSearchParams(location.search).get('id');
+  const id = (window.__DETAIL_ID__||new URLSearchParams(location.search).get('id')||(location.pathname.match(/\/project\/([^\/]+)\.html$/)||[])[1]);
   const p = projects.find(x=>x.id===id);
   const root = document.getElementById('project');
-  if(!p){ root.innerHTML=`<section><div class="container"><h1>Project not found</h1><p>This project is not in the directory. <a href="index.html#directory">Browse all projects</a>.</p></div></section>`; return; }
+  if(!p){ root.innerHTML=`<section><div class="container"><h1>Project not found</h1><p>This project is not in the directory. <a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html#directory">Browse all projects</a>.</p></div></section>`; return; }
   const e=GP.esc; const loc=[p.area,p.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', ');
   document.title = `${p.name} – ${p.city}, ${p.country} | GulfProperty.ae`;
   const md=document.querySelector('meta[name=description]'); if(md) md.content=`${p.name} by ${p.developer} in ${loc}, ${p.country}: status, property types, starting price and handover as published by the source.`;
@@ -11,10 +11,10 @@
   const inCmp = () => GP.compareList().includes(p.id);
   root.innerHTML = `
   <section class="d-hero"><div class="container">
-    <div class="crumbs"><a href="index.html">Home</a> / <a href="index.html?country=${encodeURIComponent(p.country)}#directory">${e(p.country)}</a> / <a href="index.html?country=${encodeURIComponent(p.country)}&city=${encodeURIComponent(p.city)}#directory">${e(p.city)}</a></div>
+    <div class="crumbs"><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html">Home</a> / <a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html?country=${encodeURIComponent(p.country)}#directory">${e(p.country)}</a> / <a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html?country=${encodeURIComponent(p.country)}&city=${encodeURIComponent(p.city)}#directory">${e(p.city)}</a></div>
     <div class="eyebrow">${e(p.types.join(' · '))}</div>
     <h1>${e(p.name)}</h1>
-    <div class="sub">${e(loc)}, ${e(p.country)} · by <a style="color:#E9D7AE" href="index.html?developer=${encodeURIComponent(p.developer)}#directory">${e(p.developer)}</a></div>
+    <div class="sub">${e(loc)}, ${e(p.country)} · by <a style="color:#E9D7AE" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html?developer=${encodeURIComponent(p.developer)}#directory">${e(p.developer)}</a></div>
     <div class="badges">${GP.statusBadge(p)}</div>
   </div></section>
   <section style="padding-top:40px"><div class="container d-grid">
@@ -50,7 +50,7 @@
       <div class="panel note">Details are recorded only as published by the source linked above, checked on ${e(meta.generated)}. Prices and dates change; always confirm with the developer or a RERA/REGA-licensed broker before buying.</div>
     </aside>
   </div></section>`;
-  const pageUrl='https://gulfproperty.ae/project.html?id='+encodeURIComponent(p.id);
+  const pageUrl='https://gulfproperty.ae'+(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'project/'+encodeURIComponent(p.id)+'.html';
   const CC={UAE:'AE','Saudi Arabia':'SA',Qatar:'QA',Bahrain:'BH',Kuwait:'KW',Oman:'OM'};
   const types=(p.types||[]).map(x=>String(x).toLowerCase());
   const apt=['apartments','penthouses','duplexes'];
@@ -68,11 +68,11 @@
     {'@type':'ListItem','position':3,name:p.city,item:'https://gulfproperty.ae/index.html?country='+encodeURIComponent(p.country)+'&city='+encodeURIComponent(p.city)+'#directory'},
     {'@type':'ListItem','position':4,name:p.name,item:pageUrl}
   ]};
-  function addLd(obj){ const sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(obj); document.head.appendChild(sc); }
+  function addLd(obj){ if(document.querySelector('script[data-static-ld]')) return; const sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(obj); document.head.appendChild(sc); }
   addLd(ld); addLd(crumbs);
   const btn=document.getElementById('cmp-btn');
   const label=()=>btn.textContent = inCmp() ? '✓ Added to compare – view' : '+ Add to compare';
-  btn.addEventListener('click',()=>{ if(inCmp()){ location.href='compare.html'; return; } if(GP.toggleCompare(p.id,true)) label(); });
+  btn.addEventListener('click',()=>{ if(inCmp()){ location.href=(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'compare.html'; return; } if(GP.toggleCompare(p.id,true)) label(); });
   label();
   root.addEventListener('change',ev=>{const c=ev.target.closest('[data-cmp]'); if(!c) return; if(!GP.toggleCompare(c.dataset.cmp,c.checked)) c.checked=false; label();});
 })();

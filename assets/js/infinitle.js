@@ -230,7 +230,7 @@ function answer(raw,D){
   top.forEach(function(p){
     var loc=[]; [p.area,p.city,p.country].forEach(function(x){ if(x && loc.join(', ').toLowerCase().indexOf(x.toLowerCase())<0) loc.push(x); }); var bits=[loc.join(', '), p.developer, p.types.join(', '), p.status||'Status not published', p.price_from? 'From '+money(p):'Price not published'];
     if(p.handover) bits.push('Handover '+p.handover);
-    html+='<a class="inf-res" href="project.html?id='+encodeURIComponent(p.id)+'"><b>'+esc(p.name)+'</b><span>'+esc(bits.join(' · '))+'</span></a>';
+    html+='<a class="inf-res" href="'+(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'project/'+encodeURIComponent(p.id)+'.html"><b>'+esc(p.name)+'</b><span>'+esc(bits.join(' · '))+'</span></a>';
   });
   var link=seeAll(f,used,D); if(link) html+='<a class="inf-all" href="'+esc(link)+'">Open these filters in the directory &rarr;</a>';
   var notes=[];

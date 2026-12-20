@@ -6,7 +6,7 @@ const GP = (() => {
   const BANDS = {b1:'Under US$500k',b2:'US$500k – 1M',b3:'US$1M – 2.5M',b4:'Over US$2.5M',np:'Price not published'};
   async function load(){
     if(cache) return cache;
-    const r = await fetch('data/projects.json',{cache:'no-cache'});
+    const r = await fetch('/data/projects.json',{cache:'no-cache'});
     cache = await r.json();
     cache.projects.forEach(p=>{ if(p.band==='b5') p.band='b4'; });
     return cache;
@@ -36,13 +36,13 @@ const GP = (() => {
   function card(p){
     const inCmp = compareList().includes(p.id);
     return `<article class="card">
-      <a class="art" href="project.html?id=${p.id}" aria-label="${esc(p.name)}">${art(p)}<span class="tag">${statusBadge(p)}</span><span class="ctry">${esc(p.country)}</span></a>
-      <div class="body"><h3><a href="project.html?id=${p.id}">${esc(p.name)}</a></h3>
+      <a class="art" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}project/${p.id}.html" aria-label="${esc(p.name)}">${art(p)}<span class="tag">${statusBadge(p)}</span><span class="ctry">${esc(p.country)}</span></a>
+      <div class="body"><h3><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}project/${p.id}.html">${esc(p.name)}</a></h3>
       <div class="loc">${esc([p.area,p.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '))}</div>
       <div class="dev">${esc(p.developer)}</div>
       <div class="types">${p.types.slice(0,4).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
       <div class="meta"><div><small>Starting price</small><b>${priceHTML(p)}</b></div><div><small>Handover</small><b>${handoverHTML(p)}</b></div></div></div>
-      <div class="foot"><label class="cmp-toggle"><input type="checkbox" data-cmp="${p.id}" ${inCmp?'checked':''}> Compare</label><a class="more" href="project.html?id=${p.id}">Details →</a></div>
+      <div class="foot"><label class="cmp-toggle"><input type="checkbox" data-cmp="${p.id}" ${inCmp?'checked':''}> Compare</label><a class="more" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}project/${p.id}.html">Details →</a></div>
     </article>`;
   }
   function compareList(){ try{return JSON.parse(localStorage.getItem('gp-compare')||'[]')}catch(e){return []} }
