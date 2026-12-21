@@ -11,7 +11,7 @@ const GP = (() => {
     cache.projects.forEach(p=>{ if(p.band==='b5') p.band='b4'; });
     return cache;
   }
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
   const money = p => p.price_from ? `${p.currency} ${Math.round(p.price_from).toLocaleString('en-US')}` : '';
   const priceHTML = p => p.price_from ? `From ${esc(money(p))}` : '<span class="np">Not published</span>';
   const usd = p => p.price_usd ? `≈ US$${Math.round(p.price_usd).toLocaleString('en-US')}` : '';
@@ -60,7 +60,7 @@ const GP = (() => {
 })();
 
 /* Infinitle assistant (loads the in-browser chat widget) */
-(function(){var s=document.createElement('script');s.src='assets/js/infinitle.js';s.defer=true;document.head.appendChild(s);})();
+(function(){var s=document.createElement('script');s.src='/assets/js/infinitle.js';s.defer=true;document.head.appendChild(s);})();
 /* inf-legal-nav */
 (function(){
   function mount(){
