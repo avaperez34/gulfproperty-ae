@@ -132,6 +132,194 @@ def dom_html(dom):
     i = dom.rfind(".")
     return E(dom[:i]) + "<wbr>" + E(dom[i:])
 
+
+TILE_BASE = "https://infinitle.com/assets/tiles/"
+
+SITE_POOLS = {
+    "elites.ae": [
+        "lux-u01", "lux-u13", "lux-u12", "lux-u16", "lux-u03", "lux-u14", "lux-u04", "lux-u18",
+        "lux-u07", "lux-u09", "lux-u10", "lux-hotel-lobby", "lux-resort", "lux-u11", "lux-u08",
+        "lux-u02", "lux-u17", "lux-private-jet", "lux-yacht-dubai", "dxb-u03", "lux-u05", "lux-u06",
+        "lux-u15", "lux-u20",
+    ],
+    "oldmoney.ae": [
+        "lux-u18", "lux-u16", "lux-u17", "lux-tailoring", "lux-u15", "lux-u04", "lux-u09", "lux-u10",
+        "lux-u11", "lux-hotel-lobby", "lux-u07", "lux-u08", "lux-u03", "lux-u01", "lux-u13", "lux-u12",
+        "lux-resort", "lux-u05", "lux-u06", "lux-u20", "btq-u02", "btq-u09", "btq-u10", "btq-u12",
+    ],
+    "finedining.ae": [
+        "dine-u08", "dine-u09", "dine-u11", "dine-u15", "dine-u16", "dine-u01", "dine-u07", "dine-u06",
+        "dine-u02", "dine-u14", "dine-u12", "dine-u13", "dine-steak", "dine-arabic-feast", "dine-dessert",
+        "dine-u04", "dine-u03", "dine-coffee",
+    ],
+    "gulfproperty.ae": [
+        "prop-u01", "prop-u03", "prop-u05", "prop-u02", "prop-u04", "prop-doha", "prop-riyadh",
+        "dxb-u02", "dxb-u03", "dxb-u04", "lux-u01", "lux-u02", "lux-u04", "fz-difc", "fz-adgm", "fz-u01",
+    ],
+    "internationalschools.ae": [
+        "edu-campus", "edu-u08", "edu-u02", "edu-classroom", "edu-u01", "edu-u03", "edu-u04", "edu-u06",
+        "edu-u07", "edu-sports", "edu-u05", "edu-u09", "edu-u10", "edu-u11", "edu-u12", "edu-u13", "edu-u14",
+    ],
+    "antiaging.ae": [
+        "med-u04", "med-u07", "med-lab", "med-u06", "med-u05", "med-u08", "med-u09", "med-u10",
+        "lux-u03", "lux-u04", "lux-u05", "lux-u07", "lux-u08", "lux-u10", "lux-u11", "lux-hotel-lobby",
+        "fz-office", "fz-u02", "fz-u05", "btq-u01", "btq-u03", "btq-u10", "lux-resort", "dxb-u01",
+    ],
+    "surgeons.ae": [
+        "med-u06", "med-u09", "med-u07", "med-lab", "med-u04", "med-u05", "med-u10", "med-u08",
+        "fz-office", "fz-u01", "fz-u02", "fz-u03", "fz-u05", "lux-u03", "lux-u04", "lux-u08",
+        "lux-u10", "lux-u11", "dxb-u01", "dxb-u02", "prop-u02", "fz-adgm", "fz-difc", "lux-hotel-lobby",
+    ],
+    "robos.ae": [
+        "tech-robot-arm", "tech-u01", "tech-drone", "tech-autonomous", "tech-u03", "tech-circuit",
+        "tech-datacenter", "fz-u01", "fz-u03", "fz-u05", "dxb-u03", "dxb-u08", "edu-u06",
+    ],
+    "embodied.ae": [
+        "tech-u01", "tech-u03", "tech-robot-arm", "tech-autonomous", "tech-drone", "tech-datacenter",
+        "tech-circuit", "fz-u01", "fz-u03", "fz-u05", "dxb-u03", "dxb-u08", "edu-u06",
+    ],
+    "synth.ae": [
+        "dia-u02", "dia-ring", "dia-u01", "dia-u04", "dia-u05", "dia-u08", "dia-u03", "dia-u07", "dia-gold-souk",
+    ],
+    "ai1.ae": [
+        "tech-datacenter", "tech-circuit", "tech-u01", "tech-autonomous", "tech-robot-arm", "tech-drone",
+        "tech-u03", "fz-u01", "fz-u03", "fz-u05", "dxb-u03", "edu-u06",
+    ],
+    "arabcamelracing.com": [
+        "cam-racing", "cam-portrait", "cam-dunes", "cam-u02", "lux-resort", "dxb-al-fahidi",
+        "dxb-u05", "dxb-u06", "dxb-creek", "dxb-burj-khalifa",
+    ],
+    "uaefz.ae": [
+        "fz-difc", "fz-u01", "fz-skyscrapers", "fz-adgm", "fz-port", "fz-office", "fz-airport",
+        "fz-u02", "fz-u03", "fz-u04", "fz-u05", "prop-u02", "prop-u03", "dxb-u02", "dxb-u04",
+    ],
+    "dubaiboutiques.com": [
+        "btq-u07", "btq-u02", "btq-u03", "btq-mall-dubai", "btq-u10", "btq-u09", "btq-u12",
+        "btq-u01", "btq-u04", "btq-u05", "btq-u06", "btq-u11", "btq-u13", "btq-abaya-fabric",
+    ],
+    "dubaimesh.com": [
+        "dxb-u02", "dxb-u03", "dxb-jbr", "dxb-creek", "dxb-al-fahidi", "dxb-canal", "dxb-kite-beach",
+        "dxb-u01", "dxb-u04", "dxb-frame", "dxb-expo", "dxb-metro", "dxb-jumeirah-mosque",
+        "dxb-burj-khalifa", "dxb-u05", "dxb-u06", "dxb-u07", "dxb-u08", "dxb-u09",
+        "prop-u01", "prop-u03", "prop-u05", "fz-difc", "btq-mall-dubai",
+    ],
+    "dubaiguidelines.com": [
+        "dxb-u01", "dxb-metro", "dxb-u02", "dxb-kite-beach", "dxb-jumeirah-mosque", "dxb-al-fahidi",
+        "dxb-creek", "dxb-jbr", "dxb-frame", "dxb-canal", "dxb-expo", "dxb-burj-khalifa",
+        "dxb-u03", "dxb-u04", "dxb-u05", "dxb-u06", "dxb-u07", "dxb-u08", "dxb-u09",
+        "prop-u01", "prop-u03", "fz-difc", "fz-airport", "btq-mall-dubai",
+    ],
+}
+
+NET_SITE_PHOTO = {
+    "infinitle.com": "dxb-u03",
+    "internationalschools.ae": "edu-campus",
+    "gulfproperty.ae": "prop-u01",
+    "finedining.ae": "dine-u08",
+    "uaefz.ae": "fz-difc",
+    "antiaging.ae": "med-u04",
+    "surgeons.ae": "med-u06",
+    "oldmoney.ae": "lux-u18",
+    "elites.ae": "lux-u01",
+    "dubaimesh.com": "dxb-u02",
+    "dubaiboutiques.com": "btq-u07",
+    "dubaiguidelines.com": "dxb-u01",
+    "robos.ae": "tech-robot-arm",
+    "embodied.ae": "tech-u01",
+    "synth.ae": "dia-u02",
+    "ai1.ae": "tech-datacenter",
+    "arabcamelracing.com": "cam-racing",
+}
+
+KW_PHOTOS = [
+    (("yacht", "marina", "يخت", "مارينا"), ("lux-u01", "lux-yacht-dubai", "prop-u03")),
+    (("aviation", "jet", "flight", "airport", "طيران", "مطار"), ("lux-u13", "lux-private-jet", "fz-airport")),
+    (("supercar", "car", "auto", "vehicle", "سيار"), ("lux-u12", "lux-u14", "tech-autonomous")),
+    (("watch", "horolog", "timepiece", "ساع"), ("lux-u16", "lux-u15", "lux-u20")),
+    (("tailor", "suit", "menswear", "fabric", "outfit", "style", "بدل", "أقمش"), ("lux-u18", "lux-u17", "lux-tailoring", "btq-u09")),
+    (("penthouse", "villa", "estate", "property", "عقار", "فلل"), ("prop-u01", "lux-u04", "prop-u05")),
+    (("hotel", "concierge", "resort", "hospitality", "فندق", "منتجع"), ("lux-u07", "lux-u09", "lux-hotel-lobby", "lux-resort")),
+    (("steak", "grill", "meat", "wagyu", "ستيك"), ("dine-u11", "dine-u15", "dine-steak", "dine-u12")),
+    (("coffee", "cafe", "tea", "قهو", "شاي"), ("dine-u01", "dine-u03", "dine-coffee")),
+    (("dessert", "pastry", "sweet", "حلو"), ("dine-dessert", "dine-u04", "dine-u09")),
+    (("arabic", "mezze", "emirate", "middle east", "عرب"), ("dine-arabic-feast", "dine-u01", "dine-u06")),
+    (("seafood", "oyster", "sushi", "fish", "بحر"), ("dine-u07", "dine-u14", "dine-u16")),
+    (("metro", "transit", "road", "drive", "مترو", "مرور"), ("dxb-metro", "fz-skyscrapers")),
+    (("creek", "abra", "old dubai", "خور"), ("dxb-creek", "dxb-al-fahidi")),
+    (("beach", "jbr", "palm", "coast", "شاطئ", "نخلة"), ("dxb-jbr", "dxb-kite-beach", "prop-u01")),
+    (("mosque", "ramadan", "culture", "etiquette", "heritage", "رمضان", "تراث", "ثقاف"), ("dxb-jumeirah-mosque", "dxb-al-fahidi")),
+    (("difc", "finance", "wealth", "family office", "common-law", "مالي"), ("fz-difc", "fz-u01", "fz-adgm")),
+    (("port", "warehouse", "logistic", "jebel ali", "ميناء", "مستودع"), ("fz-port", "fz-airport")),
+    (("doha", "qatar", "قطر", "الدوح"), ("prop-doha",)),
+    (("riyadh", "saudi", "السعود", "الرياض"), ("prop-riyadh",)),
+    (("abu dhabi", "أبوظبي"), ("fz-adgm", "prop-u02")),
+    (("library", "book", "مكتب"), ("edu-u02", "edu-u01", "edu-u04")),
+    (("classroom", "curriculum", "course", "فصل", "منهج"), ("edu-classroom", "edu-u03", "edu-u06")),
+    (("sport", "track", "رياض"), ("edu-sports",)),
+    (("hospital", "emergency", "surgery", "surgeon", "مستشف", "جراح"), ("med-u06", "med-u09", "med-u05")),
+    (("clinic", "dental", "procedure", "عياد", "إجراء"), ("med-u07", "med-u04", "med-lab")),
+    (("lab", "research", "مختبر", "أبحاث"), ("med-lab", "tech-datacenter")),
+    (("humanoid", "embodied", "بشر", "مجسد"), ("tech-u01", "tech-u03")),
+    (("drone", "delivery", "طائرة مسيرة", "توصيل"), ("tech-drone",)),
+    (("robot", "روبوت"), ("tech-robot-arm", "tech-u01", "tech-u03")),
+    (("model", "index", "data", "compute", "بيانات", "مؤشر"), ("tech-datacenter", "tech-circuit")),
+    (("diamond", "jewel", "ring", "gem", "ألماس", "مجوهرات"), ("dia-u02", "dia-ring", "dia-u01", "dia-u05", "dia-gold-souk")),
+    (("perfume", "oud", "fragrance", "عطر", "عود"), ("btq-u03", "btq-u01", "btq-u04", "btq-u06")),
+    (("handbag", "leather", "bag", "حقيب", "جلد"), ("btq-u02", "btq-u05")),
+    (("mall", "shopping", "مول", "تسوق"), ("btq-mall-dubai", "btq-u13")),
+    (("abaya", "modest", "fashion", "designer", "عباي", "أزياء"), ("btq-u07", "btq-u10", "btq-abaya-fabric", "btq-u12")),
+    (("camel", "race", "festival", "track", "هجن", "سباق"), ("cam-racing", "cam-portrait", "cam-u02", "cam-dunes")),
+    (("desert", "dune", "صحراء"), ("cam-dunes", "lux-resort")),
+]
+
+def pick_photo(domain, text, used):
+    pool = SITE_POOLS.get(domain) or SITE_POOLS["dubaiguidelines.com"]
+    pool_set = set(pool)
+    low = (text or "").lower()
+    # 1. Try keyword match strictly within this site's curated pool
+    for kws, slugs in KW_PHOTOS:
+        if any(k in low for k in kws):
+            for sl in slugs:
+                if sl in pool_set and sl not in used:
+                    used.add(sl)
+                    return sl
+    # 2. Next unused slug in the site's own curated pool
+    for sl in pool:
+        if sl not in used:
+            used.add(sl)
+            return sl
+    # 3. Wrap around deterministically if page has more tiles than pool
+    idx = len(used) % len(pool)
+    return pool[idx]
+
+def build_directory_photo_js(domain, lang):
+    pool = SITE_POOLS.get(domain) or SITE_POOLS["dubaiguidelines.com"]
+    import json
+    pool_js = json.dumps(pool)
+    alt_prefix = "صورة توضيحية — " if lang == "ar" else "Editorial photo — "
+    return (
+        "<script>(function(){"
+        f"var P={pool_js},B={json.dumps(TILE_BASE)},AP={json.dumps(alt_prefix)};"
+        "function dec(){"
+        "var root=document.getElementById('directory')||document.querySelector('main');"
+        "if(!root)return;"
+        "var cards=root.querySelectorAll('.card,.pcard,.gcard,.card-item,.dir-card,.venue-card,.school-card,.project-card,.clinic-card,.zone-card');"
+        "for(var i=0;i<cards.length;i++){"
+        "var el=cards[i];"
+        "if(el.querySelector('img')||el.dataset.infPhoto)continue;"
+        "el.dataset.infPhoto='1';"
+        "var h=el.querySelector('h2,h3,h4,.name,.title');"
+        "var alt=AP+(h?h.textContent.trim().slice(0,80):document.title.slice(0,60));"
+        "var sp=document.createElement('span');sp.className='card-media';"
+        "var im=document.createElement('img');im.src=B+P[i%P.length]+'.webp';im.alt=alt;im.width=600;im.height=400;im.loading='lazy';im.decoding='async';"
+        "sp.appendChild(im);el.insertBefore(sp,el.firstChild);"
+        "}}"
+        "if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',dec);}else{dec();}"
+        "setTimeout(dec,400);setTimeout(dec,1500);"
+        "var d=document.getElementById('directory');if(d&&window.MutationObserver){new MutationObserver(dec).observe(d,{childList:true,subtree:true});}"
+        "})();</script>\n"
+    )
+
 def strip_tags(s):
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
 
@@ -345,6 +533,8 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
             url = f"https://{dom}/" + ("ar/" if lang == "ar" and dom != "infinitle.com" else "")
             net_items.append(f'<li><a href="{url}" dir="ltr">{dom_html(dom)}</a></li>')
     desc = cfg["ar"] if lang == "ar" else cfg["en"]
+    pc_label = "مصادر الصور" if lang == "ar" else "Photo credits"
+    foot_links.append(f'<a href="https://infinitle.com/photo-credits.html">{pc_label}</a>')
     return (
         f'<footer class="site-footer">\n<div class="wrap">\n'
         f'<div class="f-top">\n'
@@ -372,7 +562,8 @@ def build_network_section(domain, lang):
         c = f"c{k % 4 + 1}"
         k += 1
         url = f"https://{dom}/" + ("ar/" if lang == "ar" and dom != "infinitle.com" else "")
-        lis.append(f'<li><a class="net-tile {c}{hub}" href="{url}"><b dir="ltr">{dom_html(dom)}</b><small>{E(label)}</small></a></li>')
+        nslug = NET_SITE_PHOTO.get(dom, "dxb-u03")
+        lis.append(f'<li><a class="net-tile has-img {c}{hub}" href="{url}"><span class="net-media"><img src="{TILE_BASE}{nslug}.webp" alt="{E(dom + " — " + label)}" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">{dom_html(dom)}</b><small>{E(label)}</small></span></a></li>')
     return (
         f'<section class="section soft" id="network">\n<div class="wrap">\n'
         f'<div class="sec-head"><div><p class="eyebrow">{t["net_eyebrow"]}</p><h2>{t["net_h"]}</h2></div><p>{t["net_p"]}</p></div>\n'
@@ -447,28 +638,31 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
     if not lead:
         lead = cfg["ar"] if lang == "ar" else cfg["en"]
 
+    used_photos = set()
     cat_tiles = []
     for i, c in enumerate(cats):
         cls = f"c{i % 4 + 1}"
-        ico = TILE_ICONS[i % len(TILE_ICONS)]
+        slug = pick_photo(domain, c["title"] + " " + c["tag"], used_photos)
         tag_html = f'<span class="tag">{E(c["count"])}</span>' if c["count"] else (f'<span class="tag">{E(c["tag"])}</span>' if c["tag"] else "")
+        blurb_html = f"<p>{E(c['blurb'])}</p>" if c["blurb"] else ""
+        alt_txt = f"{c['title']} — {domain}"
         cat_tiles.append(
-            f'<li><a class="tile cat {cls}" href="{E(c["href"])}" data-search="{E((c["title"] + " " + c['blurb']).lower())}">'
-            f'<span class="tile-top"><span class="ico">{ico}</span><span class="num">{i+1:02d}</span></span>'
-            f'<h3>{E(c["title"])}</h3>'
-            f'{f"<p>{E(c['blurb'])}</p>" if c['blurb'] else ""}{tag_html}</a></li>'
+            f'<li><a class="tile cat has-img {cls}" href="{E(c["href"])}" data-search="{E((c["title"] + " " + c["blurb"]).lower())}">'
+            f'<span class="tile-media"><img src="{TILE_BASE}{slug}.webp" alt="{E(alt_txt)}" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">{i+1:02d}</span></span>'
+            f'<span class="tile-body">{tag_html}<h3>{E(c["title"])}</h3>{blurb_html}</span></a></li>'
         )
 
     feat_tiles = []
     for i, c in enumerate(feats):
         cls = f"c{i % 4 + 1}"
-        ico = TILE_ICONS[(i + 2) % len(TILE_ICONS)]
+        slug = pick_photo(domain, c["title"] + " " + c["tag"], used_photos)
         tag_html = f'<span class="tag">{E(c["tag"])}</span>' if c["tag"] else ""
+        blurb_html = f"<p>{E(c['blurb'])}</p>" if c["blurb"] else ""
+        alt_txt = f"{c['title']} — {domain}"
         feat_tiles.append(
-            f'<li><a class="tile {cls}" href="{E(c["href"])}" data-search="{E((c["title"] + " " + c['blurb'] + " " + c["tag"]).lower())}">'
-            f'<span class="tile-top"><span class="ico">{ico}</span><span class="num">{i+1:02d}</span></span>'
-            f'{tag_html}<h3>{E(c["title"])}</h3>'
-            f'{f"<p>{E(c['blurb'])}</p>" if c['blurb'] else ""}</a></li>'
+            f'<li><a class="tile has-img {cls}" href="{E(c["href"])}" data-search="{E((c["title"] + " " + c["blurb"] + " " + c["tag"]).lower())}">'
+            f'<span class="tile-media"><img src="{TILE_BASE}{slug}.webp" alt="{E(alt_txt)}" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">{i+1:02d}</span></span>'
+            f'<span class="tile-body">{tag_html}<h3>{E(c["title"])}</h3>{blurb_html}</span></a></li>'
         )
 
     chips = "".join(f'<a class="chip c{i % 4 + 1}" href="{E(c["href"])}"><i></i>{E(c["title"][:34])}</a>' for i, c in enumerate(cats[:6]))
@@ -502,7 +696,7 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
     if dir_sec:
         compat_map = [
             ("hero-search", '<form id="hero-search"><input type="search"></form>'),
-            ("hero-q", '<input id="hero-q" type="search">'),
+            ("hero-q", '<input id="hero-q" type="search">'), ("q", '<input id="q" type="search">'),
             ("hero-emirate", '<select id="hero-emirate"></select>'),
             ("stat-schools", '<span id="stat-schools"></span>'),
             ("stat-curr", '<span id="stat-curr"></span>'),
@@ -528,7 +722,8 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
         f'<ul class="pillars">{pillars}</ul>\n</div>\n</div>\n</section>\n'
         f'{build_network_section(domain, lang)}</main>\n'
     )
-    h += build_footer(domain, cfg, lang, 0, HOME_SEARCH_JS + body_scripts)
+    dir_photo_js = build_directory_photo_js(domain, lang) if dir_sec else ""
+    h += build_footer(domain, cfg, lang, 0, HOME_SEARCH_JS + dir_photo_js + body_scripts)
     open(os.path.join(ROOT, rel_path), "w", encoding="utf-8").write(h)
 
 def transform_inner(domain, cfg, rel_path, lang, nav_items):
@@ -556,12 +751,29 @@ def transform_inner(domain, cfg, rel_path, lang, nav_items):
     main_inner = re.sub(r"<script\b[^>]*>.*?</script>", "", main_inner, flags=re.S | re.I)
     body_scripts = extract_body_scripts(orig)
 
+    # Inject real photos into static card/tile elements on inner pages that do not already have an <img>
+    inner_used = set()
+    CARD_RE = re.compile(
+        r'(<(?:a|div|article|li)\b[^>]*\bclass="[^"]*\b(?:tile|card-item|gcard|pcard|guide-card|district-card|cat-card|zone-card|venue-card|school-card|clinic-card|project-card)\b[^"]*"[^>]*>)(.*?)(</(?:a|div|article|li)>)',
+        re.S | re.I,
+    )
+    def _add_inner_photo(m):
+        open_tag, body, close_tag = m.group(1), m.group(2), m.group(3)
+        if "<img" in body.lower() or "tile-media" in body or "card-media" in body:
+            return m.group(0)
+        txt = strip_tags(body)[:120]
+        sl = pick_photo(domain, txt, inner_used)
+        alt = (txt[:70] + " — " + domain) if txt else domain
+        media = f'<span class="card-media"><img src="{TILE_BASE}{sl}.webp" alt="{E(alt)}" width="600" height="400" loading="lazy" decoding="async"></span>'
+        return open_tag + media + body + close_tag
+    main_inner = CARD_RE.sub(_add_inner_photo, main_inner)
+
     h = build_head(domain, cfg, lang, depth_root, title, extract_head_seo(orig))
     h += build_header(domain, cfg, lang, depth_lang, nav_items, alt_for(rel_path, lang))
     orig_main_id = re.search(r'<main\b[^>]*\bid="([^"]+)"', orig, re.I)
     main_id = orig_main_id.group(1) if orig_main_id else "main"
     h += f'<main id="{main_id}">\n{main_inner.strip()}\n</main>\n'
-    h += build_footer(domain, cfg, lang, depth_lang, body_scripts)
+    h += build_footer(domain, cfg, lang, depth_lang, build_directory_photo_js(domain, lang) + body_scripts)
     open(os.path.join(ROOT, rel_path), "w", encoding="utf-8").write(h)
 
 def main():

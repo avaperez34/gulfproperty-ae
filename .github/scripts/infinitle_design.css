@@ -250,3 +250,29 @@ main .inf-net,main .inf-network{display:none}
 @media (min-width:960px){
   main .grid,main .cards,main .dir-grid,main .results,main .list-grid,main .guides{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Tile & Card Real Photos */
+.tiles>li,.net-tiles>li{min-width:0}
+.tile.has-img{padding:0;overflow:hidden;aspect-ratio:auto;min-height:0;width:100%;min-width:0;justify-content:flex-start}
+.tile.has-img::before{z-index:2}
+.tile-media{display:block;width:100%;aspect-ratio:3/2;overflow:hidden;background:var(--bg-soft);position:relative;flex-shrink:0}
+.tile-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.tile:hover .tile-media img{transform:scale(1.03)}
+.tile-badge{position:absolute;top:8px;inset-inline-end:8px;background:rgba(16,20,25,.72);color:#fff;font-size:11px;font-weight:650;padding:2px 7px;border-radius:999px;font-variant-numeric:tabular-nums;line-height:1.3}
+.tile-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:10px 12px 13px}
+.tile.has-img h3{margin-top:2px;padding-top:0;font-size:15px;line-height:1.25;overflow-wrap:break-word}
+.tile.has-img.cat h3{font-size:15.5px}
+.tile.has-img .tag{margin-top:0;margin-bottom:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.has-img p{margin-top:6px;font-size:13px;line-height:1.4}
+.net-tile.has-img{padding:0;overflow:hidden;gap:0;min-height:0;width:100%;min-width:0}
+.net-tile.has-img::before{z-index:2}
+.net-tile .net-media{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--bg-soft);flex-shrink:0}
+.net-tile .net-media img{width:100%;height:100%;object-fit:cover;display:block}
+.net-tile.hub .net-media img{opacity:.78}
+.net-tile .net-body{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 12px 12px}
+.card-media{display:block;width:100%;aspect-ratio:3/2;overflow:hidden;background:var(--bg-soft);border-radius:12px;margin-bottom:12px}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:720px){
+  .tile-body{padding:14px 16px 16px}
+  .tile.has-img h3{font-size:16.5px}
+}
