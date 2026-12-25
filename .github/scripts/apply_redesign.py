@@ -500,15 +500,26 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
             f'<ul class="tiles guides">{"".join(feat_tiles)}</ul>\n</div>\n</section>\n'
         )
     if dir_sec:
-        compat_ids = [
-            ("form", "hero-search"), ("input", "hero-q"), ("select", "hero-emirate"),
-            ("span", "stat-schools"), ("span", "stat-curr"), ("span", "stat-fees"),
-            ("div", "emirate-cards"), ("div", "curr-chips"),
-            ("span", "cmp-n"), ("a", "cmp-go"), ("button", "cmp-clear"),
-            ("span", "stat-projects"), ("span", "stat-dev"), ("span", "stat-price"),
-            ("div", "country-cards"), ("div", "em-cards"), ("div", "tray"),
+        compat_map = [
+            ("hero-search", '<form id="hero-search"><input type="search"></form>'),
+            ("hero-q", '<input id="hero-q" type="search">'),
+            ("hero-emirate", '<select id="hero-emirate"></select>'),
+            ("stat-schools", '<span id="stat-schools"></span>'),
+            ("stat-curr", '<span id="stat-curr"></span>'),
+            ("stat-fees", '<span id="stat-fees"></span>'),
+            ("emirate-cards", '<div id="emirate-cards"></div>'),
+            ("curr-chips", '<div id="curr-chips"></div>'),
+            ("cmp-n", '<div class="compare-bar"><span id="cmp-n"></span><a id="cmp-go"></a><button id="cmp-clear"></button></div>'),
+            ("stat-projects", '<span id="stat-projects"></span>'),
+            ("stat-dev", '<span id="stat-dev"></span>'),
+            ("stat-price", '<span id="stat-price"></span>'),
+            ("country-cards", '<div id="country-cards"></div>'),
+            ("em-cards", '<div id="em-cards"></div>'),
+            ("tray", '<div id="tray"><div class="slots"></div><a class="go"></a></div>'),
         ]
-        compat_els = [f'<{tag} id="{cid}"></{tag}>' for tag, cid in compat_ids if f'id="{cid}"' not in dir_sec and f"id='{cid}'" not in dir_sec]
+        compat_els = [frag for cid, frag in compat_map if f'id="{cid}"' not in dir_sec and f"id='{cid}'" not in dir_sec]
+        if 'filters-toggle' not in dir_sec:
+            compat_els.append('<button class="filters-toggle" type="button"></button>')
         h += dir_sec + f'<div hidden aria-hidden="true" style="display:none">{"".join(compat_els)}</div>\n'
     h += (
         f'<section class="section">\n<div class="wrap">\n<div class="about">\n'
