@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Apply Infinitle shared redesign & logo
+        run: python3 .github/scripts/apply_redesign.py
       - name: Device-level GA opt-out (gtag + /notrack/)
         run: python3 .github/scripts/patch_ga_notrack.py
       - name: Remove non-site files
