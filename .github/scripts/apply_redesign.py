@@ -500,7 +500,16 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
             f'<ul class="tiles guides">{"".join(feat_tiles)}</ul>\n</div>\n</section>\n'
         )
     if dir_sec:
-        h += dir_sec
+        compat_ids = [
+            ("form", "hero-search"), ("input", "hero-q"), ("select", "hero-emirate"),
+            ("span", "stat-schools"), ("span", "stat-curr"), ("span", "stat-fees"),
+            ("div", "emirate-cards"), ("div", "curr-chips"),
+            ("span", "cmp-n"), ("a", "cmp-go"), ("button", "cmp-clear"),
+            ("span", "stat-projects"), ("span", "stat-dev"), ("span", "stat-price"),
+            ("div", "country-cards"), ("div", "em-cards"), ("div", "tray"),
+        ]
+        compat_els = [f'<{tag} id="{cid}"></{tag}>' for tag, cid in compat_ids if f'id="{cid}"' not in dir_sec and f"id='{cid}'" not in dir_sec]
+        h += dir_sec + f'<div hidden aria-hidden="true" style="display:none">{"".join(compat_els)}</div>\n'
     h += (
         f'<section class="section">\n<div class="wrap">\n<div class="about">\n'
         f'<div><p class="eyebrow">{t["about_eyebrow"]}</p><h2>{t["about_h"]}</h2><p>{E(desc)}</p>'
@@ -538,7 +547,9 @@ def transform_inner(domain, cfg, rel_path, lang, nav_items):
 
     h = build_head(domain, cfg, lang, depth_root, title, extract_head_seo(orig))
     h += build_header(domain, cfg, lang, depth_lang, nav_items, alt_for(rel_path, lang))
-    h += f'<main id="main">\n{main_inner.strip()}\n</main>\n'
+    orig_main_id = re.search(r'<main\b[^>]*\bid="([^"]+)"', orig, re.I)
+    main_id = orig_main_id.group(1) if orig_main_id else "main"
+    h += f'<main id="{main_id}">\n{main_inner.strip()}\n</main>\n'
     h += build_footer(domain, cfg, lang, depth_lang, body_scripts)
     open(os.path.join(ROOT, rel_path), "w", encoding="utf-8").write(h)
 
