@@ -729,7 +729,7 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
         f'<ul>{"".join(net_items)}</ul>\n</nav>\n'
         f'<div class="f-bottom"><span>© 2026 {E(domain)} · Infinitle</span><span>{t["foot_net"]}</span></div>\n'
         f'</div>\n</footer>\n'
-        f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js" data-site="{cfg["id"]}"></script>\n'
+        f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261226-ml" data-site="{cfg["id"]}" data-lang="{t["lang"]}"></script>\n'
         f'{NL_SUBMIT_JS}{extra_scripts}</body>\n</html>\n'
     )
 
