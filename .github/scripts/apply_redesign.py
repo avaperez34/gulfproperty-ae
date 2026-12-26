@@ -11,6 +11,175 @@ ROOT = os.getcwd()
 CSS_PATH = os.path.join(ROOT, ".github", "scripts", "infinitle_design.css")
 CSS = open(CSS_PATH, encoding="utf-8").read()
 
+WEB3_KEY = "cd554eef-a021-4449-85c1-b8b4f5ebd660"
+
+EXTRA_CSS = """
+.nl-sec{padding:40px 0;background:var(--accent-soft,#F4F7FA);border-top:1px solid var(--line,#E6E8EC);border-bottom:1px solid var(--line,#E6E8EC)}
+.nl-box{background:#fff;border:1px solid var(--line,#E6E8EC);border-top:3px solid var(--accent);border-radius:14px;padding:24px 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.nl-box h2{margin:4px 0 8px;font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+.nl-box p{margin:0;color:var(--muted,#525A66);font-size:14.5px;line-height:1.55}
+.nl-form{display:flex;flex-direction:column;gap:9px}
+.nl-row{display:flex;gap:8px}
+.nl-row input[type=email]{flex:1;min-width:0;padding:10px 14px;border:1px solid #CBD2DC;border-radius:999px;font:inherit;font-size:14.5px;background:#fff;color:#111827}
+.nl-row button{padding:10px 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.nl-row button:hover{filter:brightness(1.07)}
+.nl-consent{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--muted,#525A66);line-height:1.45}
+.nl-consent input{margin-top:3px;flex:none}
+.nl-status{font-size:13px;min-height:18px;color:var(--accent-ink,var(--accent));font-weight:600}
+.nl-honey{position:absolute;left:-9999px;opacity:0;pointer-events:none;height:0;overflow:hidden}
+.f-nl{margin:18px 0;padding:16px 18px;border:1px solid var(--line,#E6E8EC);border-radius:12px;background:#FAFBFC;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.f-nl-copy{font-size:13.5px;color:var(--muted,#525A66);max-width:420px}
+.f-nl-copy strong{color:var(--ink,#111827);display:block;font-size:14.5px;margin-bottom:2px}
+.f-nl form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1;justify-content:flex-end}
+.f-nl input[type=email]{padding:8px 13px;border:1px solid #CBD2DC;border-radius:999px;font:inherit;font-size:13.5px;min-width:210px;background:#fff;color:#111827}
+.f-nl button{padding:8px 16px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.f-nl .nl-consent{flex-basis:100%;font-size:11.5px;justify-content:flex-end}
+.f-nl .nl-status{flex-basis:100%;text-align:end;font-size:12px}
+.data-callout{margin:18px 0 0;padding:16px 20px;background:#fff;border:1px solid var(--line,#E6E8EC);border-inline-start:4px solid var(--accent);border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.data-callout strong{display:block;font-size:15.5px;color:var(--ink,#111827);margin-bottom:2px}
+.data-callout span{font-size:13.5px;color:var(--muted,#525A66)}
+.data-callout a{display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;white-space:nowrap}
+.data-callout a:hover{filter:brightness(1.07)}
+.data-hero{padding:34px 0 24px;background:var(--accent-soft,#F4F7FA);border-bottom:1px solid var(--line,#E6E8EC)}
+.data-hero h1{margin:8px 0 10px;font-size:clamp(26px,3.8vw,40px);line-height:1.18}
+.data-hero .lead{max-width:760px;color:var(--muted,#4B5563);margin:0 0 14px;font-size:16px;line-height:1.55}
+.data-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted,#4B5563)}
+.data-meta span{background:#fff;border:1px solid var(--line,#E6E8EC);border-radius:999px;padding:4px 12px}
+.data-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.data-kpi{background:#fff;border:1px solid var(--line,#E6E8EC);border-top:3px solid var(--accent);border-radius:12px;padding:14px 16px}
+.data-kpi b{display:block;font-size:clamp(20px,2.4vw,28px);color:var(--ink,#111827)}
+.data-kpi span{font-size:12.5px;color:var(--muted,#525A66)}
+.data-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 12px}
+.data-tools input[type=search]{padding:9px 14px;border:1px solid #CBD2DC;border-radius:999px;font:inherit;font-size:14px;min-width:240px;max-width:100%}
+.data-count{font-size:13px;color:var(--muted,#525A66)}
+.data-table-wrap{overflow-x:auto;border:1px solid var(--line,#E6E8EC);border-radius:12px;background:#fff}
+.data-table{width:100%;border-collapse:collapse;font-size:14px;text-align:start}
+.data-table th,.data-table td{padding:11px 13px;border-bottom:1px solid var(--line,#E6E8EC);vertical-align:top}
+.data-table thead th{background:#F8FAFC;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink,#111827);white-space:nowrap;user-select:none}
+.data-table thead th[data-sort]{cursor:pointer}
+.data-table thead th[data-sort]:hover{color:var(--accent)}
+.data-table thead th[aria-sort="ascending"]::after{content:" ▲";color:var(--accent)}
+.data-table thead th[aria-sort="descending"]::after{content:" ▼";color:var(--accent)}
+.data-table tbody tr:hover{background:#FAFBFC}
+.data-table tbody tr:last-child td{border-bottom:0}
+.data-table a{color:var(--accent-ink,var(--accent));font-weight:600;text-decoration:none}
+.data-table a:hover{text-decoration:underline}
+.data-grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0}
+.data-card{background:#fff;border:1px solid var(--line,#E6E8EC);border-radius:12px;padding:20px 22px}
+.data-card h2{margin:0 0 10px;font-size:18px}
+.data-card p,.data-card li{font-size:14px;color:var(--muted,#4B5563);line-height:1.6}
+.data-card ul{margin:0;padding-inline-start:18px}
+.data-card a{color:var(--accent-ink,var(--accent))}
+@media(max-width:820px){.nl-box,.data-grid2{grid-template-columns:1fr}.data-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nl-row{flex-direction:column}.f-nl form{justify-content:flex-start}.f-nl .nl-consent,.f-nl .nl-status{justify-content:flex-start;text-align:start}}
+"""
+
+NL_SUBMIT_JS = """<script>
+(function(){
+  if(window.__infNlBound)return;window.__infNlBound=true;
+  document.querySelectorAll('form[data-inf-nl]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var st=f.querySelector('.nl-status');
+      var ar=/^ar\b/i.test(document.documentElement.lang||'');
+      if(!f.checkValidity()){f.reportValidity();return;}
+      var btn=f.querySelector('button[type=submit]');if(btn)btn.disabled=true;
+      if(st)st.textContent=ar?'جارٍ التسجيل…':'Subscribing…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(d&&d.success){
+            f.reset();
+            if(st)st.textContent=ar?'تم تسجيلك في النشرة البريدية لشبكة Infinitle.':'Subscribed to the Infinitle network newsletter.';
+          }else{
+            if(st)st.textContent=ar?'تعذّر الإرسال، يرجى المحاولة لاحقاً.':'Could not subscribe right now. Please try again.';
+          }
+        })
+        .catch(function(){if(st)st.textContent=ar?'تعذّر الاتصال، يرجى المحاولة لاحقاً.':'Connection error. Please try again.';})
+        .finally(function(){if(btn)btn.disabled=false;});
+    });
+  });
+})();
+<\/script>
+"""
+
+def build_newsletter_section(domain, lang):
+    ar = (lang == "ar")
+    ey = "النشرة البريدية الموحّدة" if ar else "Infinitle Network Newsletter"
+    h2 = "اشترك في ملخص شبكة Infinitle" if ar else "Get the shared Infinitle briefing"
+    p = (
+        f"تحديثات أسبوعية موثّقة من {domain} وبقية مواقع شبكة Infinitle الـ 17: بيانات جديدة، أدلة محدّثة، وأبرز التحولات في الإمارات."
+        if ar else
+        f"Verified updates from {domain} and all 17 Infinitle UAE publications: new datasets, updated guides, and key regional shifts."
+    )
+    ph = "أدخل بريدك الإلكتروني" if ar else "Your email address"
+    btn = "اشترك" if ar else "Subscribe"
+    consent = (
+        "أوافق على استلام النشرة البريدية لشبكة Infinitle ويمكنني إلغاء الاشتراك في أي وقت."
+        if ar else
+        "I agree to receive the Infinitle network newsletter and can unsubscribe anytime."
+    )
+    return (
+        f'<section class="nl-sec" id="newsletter">\n<div class="wrap">\n<div class="nl-box">\n'
+        f'<div><p class="eyebrow">{ey}</p><h2>{h2}</h2><p>{E(p)}</p></div>\n'
+        f'<form class="nl-form" method="POST" action="https://api.web3forms.com/submit" data-inf-nl="1">\n'
+        f'<input type="hidden" name="access_key" value="{WEB3_KEY}">\n'
+        f'<input type="hidden" name="subject" value="Newsletter signup – {E(domain)}">\n'
+        f'<input type="hidden" name="from_name" value="Infinitle Newsletter">\n'
+        f'<input type="hidden" name="source_site" value="{E(domain)}">\n'
+        f'<input type="hidden" name="language" value="{lang}">\n'
+        f'<div class="nl-honey" aria-hidden="true"><label>Website <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>\n'
+        f'<div class="nl-row"><input type="email" name="email" required autocomplete="email" placeholder="{ph}" aria-label="{ph}"><button type="submit">{btn}</button></div>\n'
+        f'<label class="nl-consent"><input type="checkbox" name="consent" value="yes" required><span>{consent}</span></label>\n'
+        f'<div class="nl-status" role="status" aria-live="polite"></div>\n'
+        f'</form>\n</div>\n</div>\n</section>\n'
+    )
+
+def build_footer_newsletter(domain, lang):
+    ar = (lang == "ar")
+    t1 = "النشرة البريدية لشبكة Infinitle" if ar else "Infinitle Network Newsletter"
+    t2 = "بيانات وأدلة جديدة من 17 موقعاً إماراتياً في رسالة واحدة." if ar else "New datasets and verified guides from 17 UAE sites in one briefing."
+    ph = "بريدك الإلكتروني" if ar else "Email address"
+    btn = "اشترك" if ar else "Subscribe"
+    consent = "أوافق على استلام النشرة ويمكنني إلغاء الاشتراك دائماً." if ar else "I consent to receive the newsletter and can unsubscribe anytime."
+    return (
+        f'<div class="f-nl">\n'
+        f'<div class="f-nl-copy"><strong>{t1}</strong><span>{t2}</span></div>\n'
+        f'<form method="POST" action="https://api.web3forms.com/submit" data-inf-nl="1">\n'
+        f'<input type="hidden" name="access_key" value="{WEB3_KEY}">\n'
+        f'<input type="hidden" name="subject" value="Newsletter signup – {E(domain)}">\n'
+        f'<input type="hidden" name="from_name" value="Infinitle Newsletter">\n'
+        f'<input type="hidden" name="source_site" value="{E(domain)}">\n'
+        f'<input type="hidden" name="language" value="{lang}">\n'
+        f'<div class="nl-honey" aria-hidden="true"><label>Website <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>\n'
+        f'<input type="email" name="email" required autocomplete="email" placeholder="{ph}" aria-label="{ph}">\n'
+        f'<button type="submit">{btn}</button>\n'
+        f'<label class="nl-consent"><input type="checkbox" name="consent" value="yes" required><span>{consent}</span></label>\n'
+        f'<div class="nl-status" role="status" aria-live="polite"></div>\n'
+        f'</form>\n</div>\n'
+    )
+
+def build_data_callout(domain, lang):
+    ar = (lang == "ar")
+    dp = os.path.join(ROOT, "ar/data.html" if ar else "data.html")
+    if not os.path.exists(dp):
+        return ""
+    title = "مؤشر البيانات الأصلية والمصادر الموثّقة" if ar else "Original Dataset & Verified Index"
+    sub = (
+        f"استكشف جدول البيانات التفاعلي القابل للفرز والمنهجية والمصادر الرسمية على {domain}."
+        if ar else
+        f"Explore the sortable, source-verified dataset, methodology, and official references on {domain}."
+    )
+    btn = "تصفح البيانات" if ar else "Explore the dataset"
+    return (
+        f'<div class="data-callout">\n'
+        f'<div><strong>{title}</strong><span>{E(sub)}</span></div>\n'
+        f'<a href="data.html">{btn}</a>\n'
+        f'</div>\n'
+    )
+
+CSS = CSS + "\n" + EXTRA_CSS
+
+
 LOGO_PICTURE = (
     '<picture>'
     '<source type="image/webp" srcset="https://infinitle.com/assets/img/infinitle-badger-1x.webp 1x, https://infinitle.com/assets/img/infinitle-badger-2x.webp 2x">'
@@ -542,6 +711,9 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
             net_items.append(f'<li><a href="{url}" dir="ltr">{dom_html(dom)}</a></li>')
     desc = cfg["ar"] if lang == "ar" else cfg["en"]
     pc_label = "مصادر الصور" if lang == "ar" else "Photo credits"
+    adv_url = "https://infinitle.com/ar/advertise.html" if lang == "ar" else "https://infinitle.com/advertise.html"
+    adv_label = "أعلن معنا" if lang == "ar" else "Advertise with us"
+    foot_links.append(f'<a href="{adv_url}">{adv_label}</a>')
     foot_links.append(f'<a href="https://infinitle.com/photo-credits.html">{pc_label}</a>')
     return (
         f'<footer class="site-footer">\n<div class="wrap">\n'
@@ -549,13 +721,14 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
         f'<div class="f-about"><div class="f-brand">{LOGO_PICTURE}<span class="brand-name">{cfg["brand"]}</span></div><p>{E(desc)}</p></div>\n'
         f'<nav class="f-links" aria-label="Footer">{"".join(foot_links)}</nav>\n'
         f'</div>\n'
+        f'{build_footer_newsletter(domain, lang)}'
         f'<nav class="f-net" aria-label="Infinitle network">\n'
         f'<div class="f-net-h">{INF_LOGO}<span>{t["foot_net"]}</span></div>\n'
         f'<ul>{"".join(net_items)}</ul>\n</nav>\n'
         f'<div class="f-bottom"><span>© 2026 {E(domain)} · Infinitle</span><span>{t["foot_net"]}</span></div>\n'
         f'</div>\n</footer>\n'
         f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js" data-site="{cfg["id"]}"></script>\n'
-        f'{extra_scripts}</body>\n</html>\n'
+        f'{NL_SUBMIT_JS}{extra_scripts}</body>\n</html>\n'
     )
 
 def build_network_section(domain, lang):
@@ -687,6 +860,7 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
         f'<p class="eyebrow">{("الموقع الرائد · شبكة Infinitle" if lang == "ar" else "Flagship publication · Infinitle network") if domain == "dubaiite.com" else t["eyebrow"]}</p>\n<h1>{E(h1)}</h1>\n<p class="lead">{E(lead)}</p>\n'
         f'<form class="search" id="site-search" role="search"><input type="search" placeholder="{E(t["search_ph"])}" aria-label="{E(t["search_ph"])}"><button type="submit">{t["search_btn"]}</button></form>\n'
         f'{f"<div class='chips'>{chips}</div>" if chips else ""}\n'
+        f'{build_data_callout(domain, lang)}'
         f'</div>\n</section>\n'
     )
     if cat_tiles:
@@ -728,6 +902,7 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
         f'<div><p class="eyebrow">{t["about_eyebrow"]}</p><h2>{t["about_h"]}</h2><p>{E(desc)}</p>'
         f'<p style="margin-top:14px"><a class="more" href="{about_href}">{t["about_link"]}</a></p></div>\n'
         f'<ul class="pillars">{pillars}</ul>\n</div>\n</div>\n</section>\n'
+        f'{build_newsletter_section(domain, lang)}'
         f'{build_network_section(domain, lang)}</main>\n'
     )
     dir_photo_js = build_directory_photo_js(domain, lang) if dir_sec else ""
@@ -791,6 +966,11 @@ def main():
     nav_en = extract_nav(en_home, "en")
     ar_home_p = os.path.join(ROOT, "ar", "index.html")
     nav_ar = extract_nav(open(ar_home_p, encoding="utf-8", errors="replace").read(), "ar") if os.path.exists(ar_home_p) else []
+    if os.path.exists(os.path.join(ROOT, "data.html")) and not any(h == "data.html" for _, h in nav_en):
+        nav_en.append(("Data", "data.html"))
+    if os.path.exists(os.path.join(ROOT, "ar", "data.html")) and not any(h == "data.html" for _, h in nav_ar):
+        nav_ar.append(("البيانات", "data.html"))
+
 
     html_files = []
     for root, dirs, files in os.walk(ROOT):
