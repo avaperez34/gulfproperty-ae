@@ -71,6 +71,62 @@ EXTRA_CSS = """
 .data-card ul{margin:0;padding-inline-start:18px}
 .data-card a{color:var(--accent-ink,var(--accent))}
 @media(max-width:820px){.nl-box,.data-grid2{grid-template-columns:1fr}.data-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nl-row{flex-direction:column}.f-nl form{justify-content:flex-start}.f-nl .nl-consent,.f-nl .nl-status{justify-content:flex-start;text-align:start}}
+
+.f-stats{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;border:1px solid var(--line,#E6E8EC);border-radius:10px;background:#FAFBFC;color:var(--muted,#525A66);font-size:12.5px;line-height:1.5;text-align:center}
+.f-stats[hidden]{display:none}
+.f-stats strong{color:var(--ink,#111827);font-weight:600;font-variant-numeric:tabular-nums}
+.f-stats .f-stats-dot{width:7px;height:7px;border-radius:50%;background:var(--accent,#0D9488);flex:none;display:inline-block}
+"""
+
+NET_STATS_JS = r"""<script>
+(function(){
+  if(window.__infStatsBound)return;window.__infStatsBound=true;
+  var els=document.querySelectorAll('[data-inf-stats]');
+  if(!els.length||!window.fetch)return;
+  var d=new Date().toISOString().slice(0,10);
+  var lang=(document.documentElement.lang||'en').toLowerCase().split('-')[0];
+  var M={
+    en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+    fr:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
+    tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
+    ckb:['کانوونی دووەم','شوبات','ئازار','نیسان','ئایار','حوزەیران','تەممووز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم']
+  };
+  function fmtNum(n,l){
+    var loc=(l==='fr')?'fr-FR':(l==='tr')?'tr-TR':'en-US';
+    try{return new Intl.NumberFormat(loc).format(n);}catch(e){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+  }
+  function fmtDate(iso,l){
+    var p=(iso||'').split('-');
+    if(p.length!==3)return iso||'';
+    var y=p[0],m=parseInt(p[1],10)-1,day=parseInt(p[2],10);
+    var ms=M[l]||M.en;
+    if(m<0||m>11||isNaN(day))return iso;
+    return day+' '+ms[m]+' '+y;
+  }
+  function buildText(pv,vs,upd,l){
+    var p=fmtNum(pv,l),v=fmtNum(vs,l),dt=fmtDate(upd,l);
+    if(l==='ar')return 'شبكة Infinitle · <strong>'+p+'</strong> مشاهدة صفحة · <strong>'+v+'</strong> زيارة · تحديث '+dt;
+    if(l==='fr')return 'Réseau Infinitle · <strong>'+p+'</strong> pages vues · <strong>'+v+'</strong> visites · mis à jour le '+dt;
+    if(l==='tr')return 'Infinitle ağı · <strong>'+p+'</strong> sayfa görüntüleme · <strong>'+v+'</strong> ziyaret · güncelleme '+dt;
+    if(l==='ckb')return 'تۆڕی Infinitle · <strong>'+p+'</strong> بینینی پەڕە · <strong>'+v+'</strong> سەردان · نوێکراوە '+dt;
+    return 'Infinitle network · <strong>'+p+'</strong> page views · <strong>'+v+'</strong> visits · updated '+dt;
+  }
+  fetch('https://infinitle.com/assets/network-stats.json?d='+encodeURIComponent(d))
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(data){
+      if(!data||!data.total||typeof data.total.pageviews!=='number'||typeof data.total.visits!=='number')return;
+      var h='<span class="f-stats-dot" aria-hidden="true"></span><span>'+buildText(data.total.pageviews,data.total.visits,data.updated,lang)+'</span>';
+      var rtl=(lang==='ar'||lang==='ckb');
+      els.forEach(function(el){
+        el.setAttribute('dir',rtl?'rtl':'ltr');
+        el.innerHTML=h;
+        el.hidden=false;
+      });
+    })
+    .catch(function(){});
+})();
+</script>
 """
 
 NL_SUBMIT_JS = """<script>
@@ -727,10 +783,11 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
         f'<nav class="f-net" aria-label="Infinitle network">\n'
         f'<div class="f-net-h">{INF_LOGO}<span>{t["foot_net"]}</span></div>\n'
         f'<ul>{"".join(net_items)}</ul>\n</nav>\n'
+        f'<div class="f-stats" data-inf-stats="1" hidden></div>\n'
         f'<div class="f-bottom"><span>© 2026 {E(domain)} · Infinitle</span><span>{t["foot_net"]}</span></div>\n'
         f'</div>\n</footer>\n'
         f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261226-ml" data-site="{cfg["id"]}" data-lang="{t["lang"]}"></script>\n'
-        f'{NL_SUBMIT_JS}{extra_scripts}</body>\n</html>\n'
+        f'{NL_SUBMIT_JS}{NET_STATS_JS}{extra_scripts}</body>\n</html>\n'
     )
 
 def build_network_section(domain, lang):
