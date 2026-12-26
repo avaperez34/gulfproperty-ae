@@ -1031,6 +1031,8 @@ def build_head(domain, cfg, lang, depth_root, title, seo_extra, rel_path="index.
     r = "../" * depth_root
     tokens = f":root{{--accent:{cfg['accent']};--accent-ink:{cfg['ink']};--accent-soft:{cfg['soft']}}}"
     seo_clean = re.sub(r'<link[^>]+rel=["\']alternate["\'][^>]+hreflang=[^>]*>\s*', "", seo_extra, flags=re.I)
+    seo_clean = re.sub(r'<script[^>]*infinitle-agent-widget[^>]*>.*?</script>\s*', "", seo_clean, flags=re.I | re.S)
+    seo_clean = re.sub(r'<link[^>]*infinitle-agent-widget[^>]*>\s*', "", seo_clean, flags=re.I)
     sub = strip_lang_prefix(rel_path)
     sub_url = "" if sub == "index.html" else sub
     canon_url = f"https://{domain}/" + ("" if lang == "en" else f"{lang}/") + sub_url
@@ -1051,7 +1053,7 @@ def build_head(domain, cfg, lang, depth_root, title, seo_extra, rel_path="index.
         f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">\n'
         f'<link rel="apple-touch-icon" href="https://infinitle.com/assets/img/apple-touch-icon.png">\n'
         f'{font_html}'
-        f'<link rel="stylesheet" href="https://infinitle.com/assets/css/infinitle-agent-widget.css">\n'
+        f'<link rel="stylesheet" href="https://infinitle.com/assets/css/infinitle-agent-widget.css?v=20261226-ml2">\n'
         f'{seo_clean}\n{hreflangs}\n'
         f'<style>{CSS}\n{tokens}</style>\n'
         f'</head>\n<body>\n'
@@ -1122,7 +1124,7 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
         f'<div class="f-stats" data-inf-stats="1" hidden></div>\n'
         f'<div class="f-bottom"><span>© 2026 {E(domain)} · Infinitle</span><span>{t["foot_net"]}</span></div>\n'
         f'</div>\n</footer>\n'
-        f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261226-ml" data-site="{cfg["id"]}" data-lang="{t["lang"]}"></script>\n'
+        f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261226-ml2" data-site="{cfg["id"]}" data-lang="{t["lang"]}"></script>\n'
         f'{NL_SUBMIT_JS}{NET_STATS_JS}{extra_scripts}</body>\n</html>\n'
     )
 
