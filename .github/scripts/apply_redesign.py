@@ -99,7 +99,7 @@ NL_SUBMIT_JS = """<script>
     });
   });
 })();
-<\/script>
+</script>
 """
 
 def build_newsletter_section(domain, lang):
