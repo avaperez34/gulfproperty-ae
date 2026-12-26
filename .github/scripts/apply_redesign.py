@@ -201,7 +201,7 @@ NL_COPY = {
         f_ph="Your email", f_btn="Subscribe",
         f_consent="I agree to receive the newsletter and can unsubscribe anytime.",
         data_t="Data & Methodology",
-        data_d="Verified figures, structured indicators & downloadable datasets for {domain}.",
+        data_d="Structured reference data, methodology & source-cited indicators for {domain}.",
         data_b="Open data hub →",
     ),
     "ar": dict(
@@ -215,7 +215,7 @@ NL_COPY = {
         f_ph="البريد الإلكتروني", f_btn="اشترك",
         f_consent="أوافق على استلام النشرة ويمكنني إلغاء الاشتراك في أي وقت.",
         data_t="البيانات والمنهجية",
-        data_d="أرقام موثّقة ومؤشرات منظّمة وملفات بيانات قابلة للتحميل لـ {domain}.",
+        data_d="بيانات مرجعية منظّمة ومنهجية ومؤشرات موثّقة المصادر لـ {domain}.",
         data_b="افتح صفحة البيانات ←",
     ),
     "fr": dict(
@@ -229,7 +229,7 @@ NL_COPY = {
         f_ph="Adresse e-mail", f_btn="S'inscrire",
         f_consent="J'accepte de recevoir la newsletter et je peux me désinscrire à tout moment.",
         data_t="Données et méthodologie",
-        data_d="Chiffres vérifiés, indicateurs structurés et jeux de données téléchargeables pour {domain}.",
+        data_d="Chiffres vérifiés, indicateurs structurés et indicateurs structurés et méthodologie pour {domain}.",
         data_b="Ouvrir l'espace données →",
     ),
     "tr": dict(
@@ -243,7 +243,7 @@ NL_COPY = {
         f_ph="E-posta adresi", f_btn="Abone ol",
         f_consent="Bülteni almayı kabul ediyorum ve istediğim zaman çıkabilirim.",
         data_t="Veriler ve Metodoloji",
-        data_d="{domain} için doğrulanmış rakamlar, yapılandırılmış göstergeler ve indirilebilir veri setleri.",
+        data_d="{domain} için doğrulanmış rakamlar, yapılandırılmış göstergeler ve yapılandırılmış göstergeler ve metodoloji.",
         data_b="Veri merkezini aç →",
     ),
     "ckb": dict(
@@ -467,10 +467,10 @@ UI = {
         skip="Skip to content", menu="Menu",
         eyebrow="Independent guide · Infinitle network",
         search_ph="Filter sections & guides on this site…", search_btn="Search",
-        cat_eyebrow="Explore", cat_h="Main sections & categories", cat_p="Browse verified sections and structured directories.",
-        feat_eyebrow="Highlights", feat_h="Featured guides & pages", feat_p="Direct access to key pages and verified entries.",
+        cat_eyebrow="Explore", cat_h="Main sections & categories", cat_p="Browse structured sections and reference pages.",
+        feat_eyebrow="Highlights", feat_h="Featured guides & pages", feat_p="Direct access to key pages and guides.",
         about_eyebrow="About this site", about_h="Independent, source-cited & part of Infinitle",
-        pillars=[("Verified sources", "Built from official portals, registries and direct primary sources."),
+        pillars=[("Source-cited", "Compiled from public registries, official portals and named references — see About & Data for scope."),
                  ("Independent editorial", "Not official, not government-affiliated, and no paid rankings."),
                  ("Connected network", "Part of the 18-site Infinitle network, searchable with Infinitle Agent.")],
         about_link="About & sources",
@@ -486,7 +486,7 @@ UI = {
         cat_eyebrow="استكشف", cat_h="الأقسام والتصنيفات الرئيسية", cat_p="تصفّح الأقسام الموثّقة والأدلة المنظّمة.",
         feat_eyebrow="مختارات", feat_h="أبرز الأدلة والصفحات", feat_p="وصول مباشر إلى أهم الصفحات والموضوعات الموثّقة.",
         about_eyebrow="عن هذا الموقع", about_h="مستقل وموثّق المصادر ضمن شبكة Infinitle",
-        pillars=[("مصادر موثّقة", "مبني على البوابات الرسمية والسجلات والمصادر الأولية المباشرة."),
+        pillars=[("موثّق المصادر", "مبني على السجلات العامة والبوابات الرسمية والمراجع المذكورة — راجع صفحة البيانات للنطاق والمنهجية."),
                  ("استقلالية تحريرية", "غير رسمي وغير تابع لأي جهة حكومية ودون تصنيفات مدفوعة."),
                  ("شبكة متكاملة", "جزء من شبكة Infinitle المكوّنة من 18 موقعاً، قابلة للبحث عبر Infinitle Agent.")],
         about_link="عن الموقع والمصادر",
@@ -839,7 +839,8 @@ def build_directory_photo_js(domain, lang):
     )
 
 def strip_tags(s):
-    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
+    _s = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
+    return re.sub(r"\s+([.,;:!?])", r"\1", _s)
 
 def extract_head_seo(orig_html):
     m = re.search(r"<head[^>]*>(.*?)</head>", orig_html, re.S | re.I)
@@ -916,7 +917,7 @@ def extract_home_tiles(orig_html, lang):
         href = href.strip()
         if not href or href.startswith(("#", "http", "mailto:", "javascript:")):
             return
-        if any(x in href.lower() for x in ("privacy", "disclaimer", "sitemap", "advertise", "notrack", "contact", "about")):
+        if href.lower().split("#")[0].split("?")[0].lstrip("./") in ("privacy.html", "disclaimer.html", "sitemap.html", "advertise.html", "notrack/", "contact.html", "about.html") or "notrack" in href.lower():
             return
         title = strip_tags(title)
         if not title or len(title) < 2 or len(title) > 95:
@@ -980,17 +981,16 @@ def extract_home_tiles(orig_html, lang):
             if m.group(1) not in ("index.html", "ar/index.html"):
                 add_item(m.group(1), m.group(2))
 
-    # Split into categories (first 4–8) and featured/items (rest up to 16)
+    # Split into categories and featured/items without dropping any items (up to 24)
     if len(items) >= 10:
-        # Prefer index/category/section links for categories
-        cats = [x for x in items if x["href"].endswith("/index.html") or "/" not in x["href"]][:8]
+        cats = [x for x in items if x["href"].endswith("/index.html") or "/" not in x["href"]][:16]
         if len(cats) < 4:
-            cats = items[:4]
+            cats = items[:6]
         cat_hrefs = {x["href"] for x in cats}
-        feats = [x for x in items if x["href"] not in cat_hrefs][:16]
+        feats = [x for x in items if x["href"] not in cat_hrefs][:24]
     elif len(items) >= 4:
-        cats = items[:4]
-        feats = items[4:16]
+        cats = items if len(items) <= 6 else items[:6]
+        feats = [] if len(items) <= 6 else items[6:24]
     else:
         cats = items
         feats = []
@@ -1366,7 +1366,15 @@ def sync_site18(h, lang):
         ("and all 17 Infinitle UAE publications", "and all 18 Infinitle network publications"),
         ("from 17 UAE sites in one briefing", "from 18 Infinitle network sites in one briefing"),
         ("من 17 موقعاً إماراتياً في رسالة واحدة", "من 18 موقعاً في شبكة Infinitle في رسالة واحدة"),
+        ("14-site Infinitle network", "18-site Infinitle network"),
+        ("15-site Infinitle network", "18-site Infinitle network"),
+        ("16-site Infinitle network", "18-site Infinitle network"),
         ("17-site Infinitle network", "18-site Infinitle network"),
+        ("19-site Infinitle network", "18-site Infinitle network"),
+        ("16 site Infinitle network", "18-site Infinitle network"),
+        ("16-site network", "18-site network"),
+        ("16 sites", "18 sites"),
+        ("17 sites", "18 sites"),
         ("17-site <strong>Infinitle</strong> network", "18-site <strong>Infinitle</strong> network"),
         ("17 Independent UAE &amp; Gulf Guides", "18 Independent UAE, Gulf &amp; Middle East Guides"),
         ("17 Independent UAE & Gulf Guides", "18 Independent UAE, Gulf & Middle East Guides"),
@@ -1647,8 +1655,37 @@ def main():
             with open(_p, "w", encoding="utf-8") as _f:
                 _f.write(_synced)
         count += 1
+    # Compute actual EN, AR and total page counts from built HTML files (Item 22)
+    en_n = sum(1 for r in html_files if not r.startswith(("ar/", "fr/", "tr/", "ckb/")))
+    ar_n = sum(1 for r in html_files if r.startswith("ar/"))
+    tot_n = len(html_files)
+    cov_en = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">Published pages: {en_n} EN · {ar_n} AR ({tot_n} across 5 languages) · Measured 2026-12-27</div>'
+    cov_ar = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">الصفحات المنشورة: {en_n} بالإنجليزية · {ar_n} بالعربية ({tot_n} عبر 5 لغات) · قياس 2026-12-27</div>'
+    for rel in html_files:
+        _p = os.path.join(ROOT, rel)
+        _h = open(_p, encoding="utf-8", errors="replace").read()
+        if "f-coverage" not in _h and "</footer>" in _h:
+            _cov = cov_ar if rel.startswith("ar/") else cov_en
+            _h = _h.replace("</footer>", _cov + "</footer>", 1)
+            open(_p, "w", encoding="utf-8").write(_h)
+
+    # Build-time safety checks (Items 1 & 9): fail if Python dict reprs or stale site counts exist
+    bad_dict = []
+    bad_stale = []
+    stale_re = re.compile(r"\b(?:14|15|16|17|19)[\s-]site\b", re.I)
+    for rel in html_files:
+        _h = open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace").read()
+        if "{'" in _h or "{&#x27;" in _h:
+            bad_dict.append(rel)
+        if stale_re.search(_h):
+            bad_stale.append(rel)
+    if bad_dict:
+        raise SystemExit(f"BUILD CHECK FAILED on {domain}: raw Python dict repr found in {bad_dict[:5]}")
+    if bad_stale:
+        raise SystemExit(f"BUILD CHECK FAILED on {domain}: stale site-count string found in {bad_stale[:5]}")
+
     update_sitemap_langs(domain, gen_langs)
-    print(f"{domain}: redesigned {count} HTML pages cleanly (langs: en, ar" + (", " + ", ".join(gen_langs) if gen_langs else "") + ").")
+    print(f"{domain}: redesigned {count} HTML pages cleanly (EN={en_n}, AR={ar_n}, total={tot_n}; langs: en, ar" + (", " + ", ".join(gen_langs) if gen_langs else "") + ").")
 
 if __name__ == "__main__":
     main()
