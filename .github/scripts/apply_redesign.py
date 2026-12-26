@@ -72,6 +72,20 @@ EXTRA_CSS = """
 .data-card a{color:var(--accent-ink,var(--accent))}
 @media(max-width:820px){.nl-box,.data-grid2{grid-template-columns:1fr}.data-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nl-row{flex-direction:column}.f-nl form{justify-content:flex-start}.f-nl .nl-consent,.f-nl .nl-status{justify-content:flex-start;text-align:start}}
 
+.f-founder{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line,#E6E8EC);border-radius:12px;background:#FAFBFC;display:flex;align-items:center;gap:16px}
+.f-founder picture{flex:none}
+.f-founder img{width:76px;height:76px;border-radius:14px;object-fit:cover;border:1px solid var(--line,#E6E8EC);display:block}
+.f-founder-body{min-width:0}
+.f-founder-eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink,var(--accent));margin:0 0 3px}
+.f-founder-name{font-size:15.5px;font-weight:700;color:var(--ink,#111827);margin:0 0 2px;line-height:1.3}
+.f-founder-role{font-size:13px;font-weight:600;color:var(--muted,#525A66);margin:0 0 5px}
+.f-founder-bio{font-size:13px;color:var(--muted,#525A66);margin:0 0 4px;line-height:1.5}
+.f-founder-team{font-size:12.5px;color:var(--muted,#525A66);margin:0;font-style:italic}
+.founder-about{margin:28px 0 0;padding:24px;border:1px solid var(--line,#E6E8EC);border-top:3px solid var(--accent);border-radius:14px;background:#fff;display:flex;align-items:center;gap:22px}
+.founder-about picture{flex:none}
+.founder-about img{width:120px;height:120px;border-radius:18px;object-fit:cover;border:1px solid var(--line,#E6E8EC);display:block}
+@media(max-width:600px){.f-founder,.founder-about{flex-direction:column;align-items:flex-start}.founder-about img{width:96px;height:96px}}
+
 .f-stats{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;border:1px solid var(--line,#E6E8EC);border-radius:10px;background:#FAFBFC;color:var(--muted,#525A66);font-size:12.5px;line-height:1.5;text-align:center}
 .f-stats[hidden]{display:none}
 .f-stats strong{color:var(--ink,#111827);font-weight:600;font-variant-numeric:tabular-nums}
@@ -189,6 +203,79 @@ def build_newsletter_section(domain, lang):
         f'<div class="nl-status" role="status" aria-live="polite"></div>\n'
         f'</form>\n</div>\n</div>\n</section>\n'
     )
+
+FOUNDER_COPY = {
+    "en": {
+        "eyebrow": "Founder & Team",
+        "name": "Charles Damien",
+        "role": "CEO & Founder · Infinitle",
+        "bio": "Serial entrepreneur · Philosophy & finance background · 48 years old.",
+        "team": "Team: to be announced after the pre-seed round.",
+        "alt": "Charles Damien — CEO & Founder, Infinitle",
+        "dir": "ltr",
+    },
+    "ar": {
+        "eyebrow": "المؤسس والفريق",
+        "name": "Charles Damien",
+        "role": "الرئيس التنفيذي والمؤسس · Infinitle",
+        "bio": "رائد أعمال متسلسل · خلفية في الفلسفة والمالية · 48 عاماً.",
+        "team": "الفريق: سيتم الإعلان عنه بعد جولة التمويل التمهيدي (Pre-seed).",
+        "alt": "Charles Damien — الرئيس التنفيذي والمؤسس، Infinitle",
+        "dir": "rtl",
+    },
+    "fr": {
+        "eyebrow": "Fondateur et équipe",
+        "name": "Charles Damien",
+        "role": "PDG et Fondateur · Infinitle",
+        "bio": "Entrepreneur en série · Parcours en philosophie et finance · 48 ans.",
+        "team": "Équipe : à annoncer après la levée de fonds pré-amorçage (pre-seed).",
+        "alt": "Charles Damien — PDG et Fondateur, Infinitle",
+        "dir": "ltr",
+    },
+    "tr": {
+        "eyebrow": "Kurucu ve Ekip",
+        "name": "Charles Damien",
+        "role": "CEO ve Kurucu · Infinitle",
+        "bio": "Seri girişimci · Felsefe ve finans geçmişi · 48 yaşında.",
+        "team": "Ekip: ön tohum (pre-seed) yatırım turunun ardından duyurulacaktır.",
+        "alt": "Charles Damien — CEO ve Kurucu, Infinitle",
+        "dir": "ltr",
+    },
+    "ckb": {
+        "eyebrow": "دامەزرێنەر و تیم",
+        "name": "Charles Damien",
+        "role": "بەڕێوەبەری جێبەجێکار و دامەزرێنەر · Infinitle",
+        "bio": "خاوەنکارێکی زنجیرەیی · پاشخانی فەلسەفە و دارایی · 48 ساڵان.",
+        "team": "تیم: دوای قۆناغی وەبەرهێنانی پێش-تۆو (pre-seed) ڕادەگەیەنرێت.",
+        "alt": "Charles Damien — بەڕێوەبەری جێبەجێکار و دامەزرێنەر، Infinitle",
+        "dir": "rtl",
+    },
+}
+
+def build_founder_block(lang, variant="footer"):
+    c = FOUNDER_COPY.get(lang, FOUNDER_COPY["en"])
+    cls = "founder-about" if variant == "about" else "f-founder"
+    sz = 120 if variant == "about" else 76
+    pic = (
+        "<picture>"
+        f'<source type="image/webp" srcset="https://infinitle.com/assets/team/charles-damien-320.webp 320w, https://infinitle.com/assets/team/charles-damien-640.webp 640w" sizes="{sz}px">'
+        f'<img src="https://infinitle.com/assets/team/charles-damien-320.jpg" srcset="https://infinitle.com/assets/team/charles-damien-320.jpg 320w, https://infinitle.com/assets/team/charles-damien-640.jpg 640w" sizes="{sz}px" alt="{E(c['alt'])}" width="{sz}" height="{sz}" loading="lazy" decoding="async">'
+        "</picture>"
+    )
+    inner = (
+        f'<div class="{cls}" dir="{c['dir']}">\n'
+        f'{pic}\n'
+        '<div class="f-founder-body">\n'
+        f'<div class="f-founder-eyebrow">{E(c["eyebrow"])}</div>\n'
+        f'<div class="f-founder-name">{E(c["name"])}</div>\n'
+        f'<div class="f-founder-role">{E(c["role"])}</div>\n'
+        f'<p class="f-founder-bio">{E(c["bio"])}</p>\n'
+        f'<p class="f-founder-team">{E(c["team"])}</p>\n'
+        '</div>\n</div>\n'
+    )
+    if variant == "about":
+        return f'<section class="section" id="founder"><div class="wrap">{inner}</div></section>\n'
+    return inner
 
 def build_footer_newsletter(domain, lang):
     ar = (lang == "ar")
@@ -779,6 +866,7 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
         f'<div class="f-about"><div class="f-brand">{LOGO_PICTURE}<span class="brand-name">{cfg["brand"]}</span></div><p>{E(desc)}</p></div>\n'
         f'<nav class="f-links" aria-label="Footer">{"".join(foot_links)}</nav>\n'
         f'</div>\n'
+        f'{build_founder_block(lang, "footer")}'
         f'{build_footer_newsletter(domain, lang)}'
         f'<nav class="f-net" aria-label="Infinitle network">\n'
         f'<div class="f-net-h">{INF_LOGO}<span>{t["foot_net"]}</span></div>\n'
@@ -1014,7 +1102,8 @@ def transform_inner(domain, cfg, rel_path, lang, nav_items):
     h += build_header(domain, cfg, lang, depth_lang, nav_items, alt_for(rel_path, lang))
     orig_main_id = re.search(r'<main\b[^>]*\bid="([^"]+)"', orig, re.I)
     main_id = orig_main_id.group(1) if orig_main_id else "main"
-    h += f'<main id="{main_id}">\n{main_inner.strip()}\n</main>\n'
+    founder_about = build_founder_block(lang, "about") if os.path.basename(rel_path) == "about.html" else ""
+    h += f'<main id="{main_id}">\n{main_inner.strip()}\n{founder_about}</main>\n'
     h += build_footer(domain, cfg, lang, depth_lang, build_directory_photo_js(domain, lang) + body_scripts)
     open(os.path.join(ROOT, rel_path), "w", encoding="utf-8").write(h)
 
