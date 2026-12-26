@@ -31,6 +31,7 @@ INF_LOGO = (
 
 NETWORK = [
     ("infinitle.com", "The network hub", "مركز الشبكة"),
+    ("dubaiite.com", "UAE heritage, identity & future (flagship)", "تراث الإمارات وهويتها ومستقبلها (الموقع الرائد)"),
     ("internationalschools.ae", "International schools", "المدارس الدولية"),
     ("gulfproperty.ae", "Property & communities", "العقارات والمجمعات"),
     ("finedining.ae", "Fine dining & lounges", "المطاعم الفاخرة"),
@@ -50,6 +51,7 @@ NETWORK = [
 ]
 
 SITES = {
+    "dubaiite.com": dict(id="dubaiite", brand="Dubaiite<span>.com</span>", accent="#7C1D1D", ink="#591414", soft="#F9EBEB", en="Flagship independent publication of the Infinitle network on UAE heritage, multicultural Dubaiite identity, and Dubai's future vision.", ar="الموقع الرائد المستقل في شبكة Infinitle حول تراث الإمارات والهوية متعددة الثقافات ورؤية دبي المستقبلية."),
     "internationalschools.ae": dict(id="internationalschools", brand="InternationalSchools<span>.ae</span>", accent="#1F4E8C", ink="#163A6B", soft="#E8EFF8", en="Independent directory of international schools across the UAE, with official inspection ratings, curricula and fee ranges.", ar="دليل مستقل للمدارس الدولية في الإمارات مع التقييمات الرسمية والمناهج ونطاقات الرسوم."),
     "gulfproperty.ae": dict(id="gulfproperty", brand="GulfProperty<span>.ae</span>", accent="#2E6E73", ink="#215357", soft="#E6F1F1", en="Independent directory of new property developments and master communities across the GCC.", ar="دليل مستقل للمشاريع العقارية الجديدة والمجمعات السكنية في دول الخليج."),
     "finedining.ae": dict(id="finedining", brand="FineDining<span>.ae</span>", accent="#8A5A2B", ink="#6B441F", soft="#F6EEE4", en="Independent, sourced guide to fine dining restaurants, lounges and culinary destinations across the UAE.", ar="دليل مستقل وموثّق لأرقى المطاعم الفاخرة والصالات في دولة الإمارات."),
@@ -93,7 +95,7 @@ UI = {
         about_eyebrow="About this site", about_h="Independent, source-cited & part of Infinitle",
         pillars=[("Verified sources", "Built from official portals, registries and direct primary sources."),
                  ("Independent editorial", "Not official, not government-affiliated, and no paid rankings."),
-                 ("Connected network", "Part of the 16-site Infinitle network, searchable with Infinitle Agent.")],
+                 ("Connected network", "Part of the 17-site Infinitle network, searchable with Infinitle Agent.")],
         about_link="About & sources",
         net_eyebrow="Infinitle network", net_h="Explore the Infinitle network", net_p="Independent guides across the UAE and the Gulf, all searchable with Infinitle Agent.",
         foot_net="Part of the Infinitle network",
@@ -109,7 +111,7 @@ UI = {
         about_eyebrow="عن هذا الموقع", about_h="مستقل وموثّق المصادر ضمن شبكة Infinitle",
         pillars=[("مصادر موثّقة", "مبني على البوابات الرسمية والسجلات والمصادر الأولية المباشرة."),
                  ("استقلالية تحريرية", "غير رسمي وغير تابع لأي جهة حكومية ودون تصنيفات مدفوعة."),
-                 ("شبكة متكاملة", "جزء من شبكة Infinitle المكوّنة من 16 موقعاً، قابلة للبحث عبر Infinitle Agent.")],
+                 ("شبكة متكاملة", "جزء من شبكة Infinitle المكوّنة من 17 موقعاً، قابلة للبحث عبر Infinitle Agent.")],
         about_link="عن الموقع والمصادر",
         net_eyebrow="شبكة Infinitle", net_h="استكشف شبكة Infinitle", net_p="أدلة مستقلة في الإمارات والخليج، يمكن البحث فيها جميعاً عبر Infinitle Agent.",
         foot_net="جزء من شبكة Infinitle",
@@ -136,6 +138,11 @@ def dom_html(dom):
 TILE_BASE = "https://infinitle.com/assets/tiles/"
 
 SITE_POOLS = {
+    "dubaiite.com": [
+        "dubaiite-windtower", "dubaiite-abra", "dubaiite-motf", "dubaiite-etihad", "dubaiite-fort",
+        "dubaiite-skyline", "dubaiite-creek", "dubaiite-dhow", "dubaiite-bastakiya", "dubaiite-motf2",
+        "dxb-expo", "dxb-jumeirah-mosque", "dxb-al-fahidi", "dxb-burj-khalifa", "dxb-metro", "dxb-frame",
+    ],
     "elites.ae": [
         "lux-u01", "lux-u13", "lux-u12", "lux-u16", "lux-u03", "lux-u14", "lux-u04", "lux-u18",
         "lux-u07", "lux-u09", "lux-u10", "lux-hotel-lobby", "lux-resort", "lux-u11", "lux-u08",
@@ -213,6 +220,7 @@ SITE_POOLS = {
 
 NET_SITE_PHOTO = {
     "infinitle.com": "dxb-u03",
+    "dubaiite.com": "dubaiite-motf",
     "internationalschools.ae": "edu-campus",
     "gulfproperty.ae": "prop-u01",
     "finedining.ae": "dine-u08",
@@ -676,7 +684,7 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
     h += build_header(domain, cfg, lang, 0, nav_items, alt_for(rel_path, lang))
     h += (
         f'<main id="main">\n<section class="hero">\n<div class="wrap">\n'
-        f'<p class="eyebrow">{t["eyebrow"]}</p>\n<h1>{E(h1)}</h1>\n<p class="lead">{E(lead)}</p>\n'
+        f'<p class="eyebrow">{("الموقع الرائد · شبكة Infinitle" if lang == "ar" else "Flagship publication · Infinitle network") if domain == "dubaiite.com" else t["eyebrow"]}</p>\n<h1>{E(h1)}</h1>\n<p class="lead">{E(lead)}</p>\n'
         f'<form class="search" id="site-search" role="search"><input type="search" placeholder="{E(t["search_ph"])}" aria-label="{E(t["search_ph"])}"><button type="submit">{t["search_btn"]}</button></form>\n'
         f'{f"<div class='chips'>{chips}</div>" if chips else ""}\n'
         f'</div>\n</section>\n'
