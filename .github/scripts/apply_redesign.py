@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Universal Infinitle network redesign transformer (GitHub Actions Pages build step).
 Applies the approved white square-tile design + shared honey-badger logo to any of the
-16 Infinitle network sites while preserving all URLs, SEO, GA4, Web3Forms, AR RTL,
+18 Infinitle network sites while preserving all URLs, SEO, GA4, Web3Forms, AR RTL,
 interactive directory scripts, and real content.
 """
 import html, os, re, glob
@@ -107,9 +107,9 @@ def build_newsletter_section(domain, lang):
     ey = "النشرة البريدية الموحّدة" if ar else "Infinitle Network Newsletter"
     h2 = "اشترك في ملخص شبكة Infinitle" if ar else "Get the shared Infinitle briefing"
     p = (
-        f"تحديثات أسبوعية موثّقة من {domain} وبقية مواقع شبكة Infinitle الـ 17: بيانات جديدة، أدلة محدّثة، وأبرز التحولات في الإمارات."
+        f"تحديثات أسبوعية موثّقة من {domain} وبقية مواقع شبكة Infinitle الـ 18: بيانات جديدة، أدلة محدّثة، وأبرز التحولات في الإمارات."
         if ar else
-        f"Verified updates from {domain} and all 17 Infinitle UAE publications: new datasets, updated guides, and key regional shifts."
+        f"Verified updates from {domain} and all 18 Infinitle network publications: new datasets, updated guides, and key regional shifts."
     )
     ph = "أدخل بريدك الإلكتروني" if ar else "Your email address"
     btn = "اشترك" if ar else "Subscribe"
@@ -137,7 +137,7 @@ def build_newsletter_section(domain, lang):
 def build_footer_newsletter(domain, lang):
     ar = (lang == "ar")
     t1 = "النشرة البريدية لشبكة Infinitle" if ar else "Infinitle Network Newsletter"
-    t2 = "بيانات وأدلة جديدة من 17 موقعاً إماراتياً في رسالة واحدة." if ar else "New datasets and verified guides from 17 UAE sites in one briefing."
+    t2 = "بيانات وأدلة جديدة من 18 موقعاً في شبكة Infinitle في رسالة واحدة." if ar else "New datasets and verified guides from 18 Infinitle network sites in one briefing."
     ph = "بريدك الإلكتروني" if ar else "Email address"
     btn = "اشترك" if ar else "Subscribe"
     consent = "أوافق على استلام النشرة ويمكنني إلغاء الاشتراك دائماً." if ar else "I consent to receive the newsletter and can unsubscribe anytime."
@@ -217,6 +217,7 @@ NETWORK = [
     ("synth.ae", "Lab-grown diamonds", "الألماس المزروع مخبرياً"),
     ("ai1.ae", "UAE AI index", "مؤشر الذكاء الاصطناعي"),
     ("arabcamelracing.com", "Camel racing", "سباقات الهجن"),
+    ("middleeastagent.com", "Middle East country guides", "أدلة دول الشرق الأوسط"),
 ]
 
 SITES = {
@@ -264,7 +265,7 @@ UI = {
         about_eyebrow="About this site", about_h="Independent, source-cited & part of Infinitle",
         pillars=[("Verified sources", "Built from official portals, registries and direct primary sources."),
                  ("Independent editorial", "Not official, not government-affiliated, and no paid rankings."),
-                 ("Connected network", "Part of the 17-site Infinitle network, searchable with Infinitle Agent.")],
+                 ("Connected network", "Part of the 18-site Infinitle network, searchable with Infinitle Agent.")],
         about_link="About & sources",
         net_eyebrow="Infinitle network", net_h="Explore the Infinitle network", net_p="Independent guides across the UAE and the Gulf, all searchable with Infinitle Agent.",
         foot_net="Part of the Infinitle network",
@@ -280,7 +281,7 @@ UI = {
         about_eyebrow="عن هذا الموقع", about_h="مستقل وموثّق المصادر ضمن شبكة Infinitle",
         pillars=[("مصادر موثّقة", "مبني على البوابات الرسمية والسجلات والمصادر الأولية المباشرة."),
                  ("استقلالية تحريرية", "غير رسمي وغير تابع لأي جهة حكومية ودون تصنيفات مدفوعة."),
-                 ("شبكة متكاملة", "جزء من شبكة Infinitle المكوّنة من 17 موقعاً، قابلة للبحث عبر Infinitle Agent.")],
+                 ("شبكة متكاملة", "جزء من شبكة Infinitle المكوّنة من 18 موقعاً، قابلة للبحث عبر Infinitle Agent.")],
         about_link="عن الموقع والمصادر",
         net_eyebrow="شبكة Infinitle", net_h="استكشف شبكة Infinitle", net_p="أدلة مستقلة في الإمارات والخليج، يمكن البحث فيها جميعاً عبر Infinitle Agent.",
         foot_net="جزء من شبكة Infinitle",
@@ -406,6 +407,7 @@ NET_SITE_PHOTO = {
     "synth.ae": "dia-u02",
     "ai1.ae": "tech-datacenter",
     "arabcamelracing.com": "cam-racing",
+    "middleeastagent.com": "dxb-u03",
 }
 
 KW_PHOTOS = [
@@ -959,6 +961,91 @@ def transform_inner(domain, cfg, rel_path, lang, nav_items):
     h += build_footer(domain, cfg, lang, depth_lang, build_directory_photo_js(domain, lang) + body_scripts)
     open(os.path.join(ROOT, rel_path), "w", encoding="utf-8").write(h)
 
+
+# ---- Infinitle network site 18: update legacy lists and counts at build time ----
+def sync_site18(h, lang):
+    import json as _json
+    ar = lang == "ar"
+    replacements = [
+        ("and all 17 Infinitle UAE publications", "and all 18 Infinitle network publications"),
+        ("from 17 UAE sites in one briefing", "from 18 Infinitle network sites in one briefing"),
+        ("من 17 موقعاً إماراتياً في رسالة واحدة", "من 18 موقعاً في شبكة Infinitle في رسالة واحدة"),
+        ("17-site Infinitle network", "18-site Infinitle network"),
+        ("17-site <strong>Infinitle</strong> network", "18-site <strong>Infinitle</strong> network"),
+        ("17 Independent UAE &amp; Gulf Guides", "18 Independent UAE, Gulf &amp; Middle East Guides"),
+        ("17 Independent UAE & Gulf Guides", "18 Independent UAE, Gulf & Middle East Guides"),
+        ("17 independent UAE &amp; Gulf publications", "18 independent UAE, Gulf &amp; Middle East publications"),
+        ("17 independent uae &amp; gulf publications", "18 independent uae, gulf &amp; middle east publications"),
+        ("17 independent UAE & Gulf publications", "18 independent UAE, Gulf & Middle East publications"),
+        ("17 independent uae & gulf publications", "18 independent uae, gulf & middle east publications"),
+        ("مواقع شبكة Infinitle الـ 17", "مواقع شبكة Infinitle الـ 18"),
+        ("المكوّنة من 17 موقعاً", "المكوّنة من 18 موقعاً"),
+        ("المواقع الـ 17 المستقلة في شبكة", "المواقع الـ 18 المستقلة في شبكة"),
+        ("المواقع الـ 17 المستقلة في شبكة", "المواقع الـ 18 المستقلة في شبكة"),
+        ("شبكة Infinitle — 17 موقعاً مستقلاً في الإمارات والخليج", "شبكة Infinitle — 18 موقعاً مستقلاً في الإمارات والخليج والشرق الأوسط"),
+        ("شبكة Infinitle: 17 دليلاً مستقلاً في الإمارات والخليج", "شبكة Infinitle: 18 دليلاً مستقلاً في الإمارات والخليج والشرق الأوسط"),
+    ]
+    for old, new in replacements:
+        h = h.replace(old, new)
+
+    def add_list(m):
+        block = m.group(0)
+        if "middleeastagent.com" in block:
+            return block
+        # Only complete network lists; leave partial lists such as data sources alone.
+        domains = [d for d, _, _ in NETWORK if d not in ("infinitle.com", "middleeastagent.com")]
+        low = block.lower()
+        if sum(1 for d in domains if d in low) < 15:
+            return block
+        item = re.search(r'<li\b[^>]*>(?:(?!</li>).)*?href="https://arabcamelracing\.com/(?:ar/)?"(?:(?!</li>).)*?</li>', block, re.S)
+        if not item:
+            return block
+        old = item.group(0)
+        # Copy the existing item structure, replacing its domain and topic.
+        new = old.replace("https://arabcamelracing.com/", "https://middleeastagent.com/")
+        new = new.replace("arabcamelracing<wbr>.com", "middleeastagent<wbr>.com").replace("arabcamelracing.com", "middleeastagent.com")
+        label = "أدلة دول الشرق الأوسط" if ar else "Middle East country guides"
+        if " — " in new:
+            new = new.split(" — ", 1)[0] + " — " + label + "</li>"
+        else:
+            return block
+        return block[:item.end()] + new + block[item.end():]
+
+    h = re.sub(r"<ul\b[^>]*>.*?</ul>", add_list, h, flags=re.S)
+
+    def schema(m):
+        try:
+            data = _json.loads(m.group(2))
+        except Exception:
+            return m.group(0)
+        changed = [False]
+        def walk(o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k in ("subOrganization", "sameAs", "hasPart") and isinstance(v, list):
+                        txt = _json.dumps(v, ensure_ascii=False)
+                        domains = [d for d, _, _ in NETWORK if d not in ("infinitle.com", "middleeastagent.com")]
+                        if sum(1 for d in domains if d in txt.lower()) >= 10 and "middleeastagent.com" not in txt:
+                            last = next((x for x in v if "arabcamelracing.com" in _json.dumps(x).lower()), None)
+                            if isinstance(last, str):
+                                v.append("https://middleeastagent.com/")
+                                changed[0] = True
+                            elif isinstance(last, dict):
+                                v.append({"@type": "Organization", "@id": "https://middleeastagent.com/#organization",
+                                          "name": "middleeastagent.com", "url": "https://middleeastagent.com/"})
+                                changed[0] = True
+                    walk(v)
+            elif isinstance(o, list):
+                for x in o:
+                    walk(x)
+        walk(data)
+        if not changed[0]:
+            return m.group(0)
+        return m.group(1) + _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + m.group(3)
+
+    return re.sub(r'(<script[^>]*type=["\']application/ld\+json["\'][^>]*>)(.*?)(</script>)', schema, h, flags=re.S | re.I)
+
+
 def main():
     domain = detect_domain()
     cfg = SITES[domain]
@@ -988,6 +1075,13 @@ def main():
             transform_home(domain, cfg, rel, lang, nav)
         else:
             transform_inner(domain, cfg, rel, lang, nav)
+        _p = os.path.join(ROOT, rel)
+        with open(_p, encoding="utf-8") as _f:
+            _h = _f.read()
+        _synced = sync_site18(_h, lang)
+        if _synced != _h:
+            with open(_p, "w", encoding="utf-8") as _f:
+                _f.write(_synced)
         count += 1
     print(f"{domain}: redesigned {count} HTML pages cleanly.")
 
