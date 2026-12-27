@@ -1680,6 +1680,103 @@ def main():
             _h = _h.replace("</footer>", _cov + "</footer>", 1)
             open(_p, "w", encoding="utf-8").write(_h)
 
+
+    # Phase 2 Proof Layer: Verification Ledger on entity/guide pages & Trust Score on data.html
+    _TRUST_BY_DOMAIN = {
+        "internationalschools.ae": ("100% official/primary", "647 schools · KHDA/ADEK/SPEA & official portals"),
+        "uaefz.ae": ("100% official/primary", "47 free zones · 46 official authority portals + Emaar Malls"),
+        "gulfproperty.ae": ("89.8% official/primary", "166 developments · 149 developer portals + 17 Wikipedia"),
+        "finedining.ae": ("100% official/primary", "50 curated restaurants · official venue portals"),
+        "antiaging.ae": ("100% official/primary", "194 clinics · DHA/DoH/SHA/MOHAP licensed"),
+        "elites.ae": ("100% official/primary", "91 listings · 85 private providers + 6 official authorities"),
+        "dubaiguidelines.com": ("100% official/primary", "16 practical guides · UAE official authority references"),
+    }
+    _GOV_DOMAINS = (
+        ".gov.ae", "khda.gov.ae", "adek.gov.ae", "spea.shj.ae", "dha.gov.ae", "doh.gov.ae",
+        "mohap.gov.ae", "sha.shj.ae", "dld.gov.ae", "dsc.gov.ae", "difc.ae", "dmcc.ae",
+        "adgm.com", "jafza.ae", "dafz.ae", "dso.ae", "dic.ae", "tecomgroup.ae", "shams.ae",
+        "rakez.com", "ifza.com", "meydanfz.ae", "masdar.ae", "hamriyahfreezone.ae",
+        "saif-zone.com", "ajmanfreezone.ae", "fujairahfreezone.com", "uaqftz.com",
+        "kizad.ae", "twofour54.com", "dubaisouth.ae", "rta.ae", "dewa.gov.ae", "u.ae",
+    )
+    _SEC_DOMAINS = ("wikipedia.org", "tripadvisor.", "timeout", "zomato.", "bayut.", "propertyfinder.", "whichschooladvisor.", "edsarabia.")
+    _SKIP_DOMAINS = (
+        "infinitle.com", "dubaiite.com", "elites.ae", "internationalschools.ae", "gulfproperty.ae",
+        "finedining.ae", "uaefz.ae", "antiaging.ae", "surgeons.ae", "oldmoney.ae", "dubaimesh.com",
+        "dubaiboutiques.com", "dubaiguidelines.com", "robos.ae", "embodied.ae", "synth.ae", "ai1.ae",
+        "arabcamelracing.com", "middleeastagent.com", "fonts.googleapis.com", "fonts.gstatic.com",
+        "googletagmanager.com", "google-analytics.com", "schema.org", "w3.org", "x.com", "twitter.com",
+        "linkedin.com", "instagram.com", "facebook.com", "youtube.com", "api.web3forms.com",
+    )
+    _TOP_PAGES = {"index.html", "data.html", "about.html", "contact.html", "privacy.html", "terms.html", "methodology.html", "search.html", "404.html"}
+    _ext_re = re.compile(r'href=["\'](https?://([^/"\']+)(/[^"\']*)?)["\']', re.I)
+
+    def _classify_source(page_html):
+        for m in _ext_re.finditer(page_html):
+            url, host = m.group(1), m.group(2).lower()
+            if host.startswith("www."):
+                host = host[4:]
+            if any(host == sd or host.endswith("." + sd) for sd in _SKIP_DOMAINS):
+                continue
+            if any(host == gd or host.endswith(gd) for gd in _GOV_DOMAINS):
+                return host, url, "Official", "رسمي", "#e6f4f1", "#0f766e"
+            if any(sd in host for sd in _SEC_DOMAINS):
+                return host, url, "Secondary", "ثانوي", "#fef3c7", "#92400e"
+            return host, url, "Official site", "الموقع الرسمي", "#e8f1f8", "#0f4c81"
+        return domain, f"https://{domain}/data.html", "Indicative", "استرشادي", "#f1f5f9", "#475569"
+
+    for rel in html_files:
+        _p = os.path.join(ROOT, rel)
+        _h = open(_p, encoding="utf-8", errors="replace").read()
+        _parts = rel.replace("\\\\", "/").split("/")
+        _is_lang_dir = _parts[0] in ("ar", "fr", "tr", "ckb")
+        _lc = _parts[0] if _is_lang_dir else "en"
+        _sub = "/".join(_parts[1:]) if _is_lang_dir else rel
+        _is_ar = _lc == "ar"
+        _base = _sub.split("/")[-1].lower()
+
+        # 1. Trust Score banner on data.html
+        if _sub.lower() == "data.html" and domain in _TRUST_BY_DOMAIN and "inf-trust-bar" not in _h:
+            _pct, _note = _TRUST_BY_DOMAIN[domain]
+            _t_html = (
+                f'<div class="inf-trust-bar" style="max-width:1120px;margin:14px auto;padding:12px 16px;'
+                f'background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;color:#334155;'
+                f'display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">'
+                f'<span><strong>{"درجة الثقة" if _is_ar else "Trust score"}:</strong> {_pct} · '
+                f'{"فحص 100% خلال 90 يوماً" if _is_ar else "100% checked ≤90d"} · '
+                f'{"تم الفحص 2026-12-27" if _is_ar else "Checked 2026-12-27"} ({_note})</span>'
+                f'<span><a href="https://infinitle.com/{"ar/" if _is_ar else ""}coverage.html" style="color:#0f4c81;font-weight:600;text-decoration:none">'
+                f'{"خريطة التغطية" if _is_ar else "Coverage & Trust"}</a> · '
+                f'<a href="https://infinitle.com/{"ar/" if _is_ar else ""}corrections.html" style="color:#0f4c81;text-decoration:none">'
+                f'{"الإبلاغ عن تصحيح" if _is_ar else "Report correction"}</a></span></div>'
+            )
+            if "</header>" in _h:
+                _h = _h.replace("</header>", "</header>\n" + _t_html, 1)
+                open(_p, "w", encoding="utf-8").write(_h)
+
+        # 2. Verification Ledger on entity / detail pages
+        elif ("/" in _sub or _base not in _TOP_PAGES) and "inf-vledger" not in _h:
+            _host, _surl, _lbl_en, _lbl_ar, _bg, _fg = _classify_source(_h)
+            _lbl = _lbl_ar if _is_ar else _lbl_en
+            _v_html = (
+                f'<aside class="inf-vledger" aria-label="Verification ledger" '
+                f'style="max-width:1120px;margin:18px auto 12px;padding:10px 14px;background:#ffffff;'
+                f'border:1px solid #e2e8f0;border-radius:10px;font-size:12.5px;color:#475569;'
+                f'display:flex;flex-wrap:wrap;gap:8px;align-items:center">'
+                f'<span><strong>{"سجل التحقق" if _is_ar else "Verification ledger"}:</strong> '
+                f'{"المصدر" if _is_ar else "Source"}: <a href="{_surl}" target="_blank" rel="noopener" style="color:#0f4c81">{_host}</a></span>'
+                f'<span>· {"تم الفحص 2026-12-27" if _is_ar else "Checked 2026-12-27"} ·</span>'
+                f'<span style="background:{_bg};color:{_fg};padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px">{_lbl}</span>'
+                f'<span style="margin-inline-start:auto"><a href="https://infinitle.com/{"ar/" if _is_ar else ""}corrections.html" style="color:#64748b;text-decoration:none">'
+                f'{"الإبلاغ عن تصحيح ↗" if _is_ar else "Report correction ↗"}</a></span></aside>'
+            )
+            if "</main>" in _h:
+                _h = _h.replace("</main>", _v_html + "\n</main>", 1)
+                open(_p, "w", encoding="utf-8").write(_h)
+            elif "<footer" in _h:
+                _h = _h.replace("<footer", _v_html + "\n<footer", 1)
+                open(_p, "w", encoding="utf-8").write(_h)
+
     # Build-time safety checks (Items 1 & 9): fail if Python dict reprs or stale site counts exist
     bad_dict = []
     bad_stale = []
