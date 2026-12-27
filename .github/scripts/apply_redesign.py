@@ -1682,14 +1682,25 @@ def main():
 
 
     # Phase 2 Proof Layer: Verification Ledger on entity/guide pages & Trust Score on data.html
-    _TRUST_BY_DOMAIN = {
-        "internationalschools.ae": ("100% official/primary", "647 schools · KHDA/ADEK/SPEA & official portals"),
-        "uaefz.ae": ("100% official/primary", "47 free zones · 46 official authority portals + Emaar Malls"),
-        "gulfproperty.ae": ("89.8% official/primary", "166 developments · 149 developer portals + 17 Wikipedia"),
-        "finedining.ae": ("100% official/primary", "50 curated restaurants · official venue portals"),
-        "antiaging.ae": ("100% official/primary", "194 clinics · DHA/DoH/SHA/MOHAP licensed"),
-        "elites.ae": ("100% official/primary", "91 listings · 85 private providers + 6 official authorities"),
-        "dubaiguidelines.com": ("100% official/primary", "16 practical guides · UAE official authority references"),
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(ROOT, ".github", "scripts"))
+    import trust_rules as _trust
+
+    _TRUST_BY_DOMAIN = {}
+    _trust_site = next((k for k, v in _trust.DATASETS.items() if v[0] == domain.replace(".", "-")), None)
+    if _trust_site:
+        with open(os.path.join(ROOT, _trust.DATASETS[_trust_site][1]), encoding="utf-8") as _f:
+            _TRUST_BY_DOMAIN[domain] = _trust.score_dataset(_trust_site, json.load(_f))
+    elif domain == "dubaiguidelines.com":
+        _trust_site = "dubaiguidelines"
+        _TRUST_BY_DOMAIN[domain] = _trust.score_guidelines(ROOT)
+
+    _TRUST_LABELS = {
+        "en": ("Trust score", "official/primary", "checked ≤90d", "Checked", "Check date not recorded", "records", "secondary", "indicative", "Coverage & Trust", "Report correction"),
+        "ar": ("درجة الثقة", "مصادر رسمية/أولية", "تم فحصها خلال 90 يوماً", "تم الفحص", "تاريخ الفحص غير مسجّل", "سجلات", "ثانوية", "استرشادية", "خريطة التغطية", "الإبلاغ عن تصحيح"),
+        "fr": ("Score de confiance", "sources officielles/primaires", "vérifiés depuis ≤90 j", "Vérifié le", "Date de vérification non enregistrée", "entrées", "secondaires", "indicatives", "Couverture et confiance", "Signaler une correction"),
+        "tr": ("Güven puanı", "resmî/birincil", "son 90 günde kontrol edildi", "Kontrol tarihi", "Kontrol tarihi kaydedilmemiş", "kayıt", "ikincil", "gösterge niteliğinde", "Kapsam ve güven", "Düzeltme bildir"),
+        "ckb": ("نمرەی متمانە", "سەرچاوەی فەرمی/سەرەتایی", "لە ماوەی ٩٠ ڕۆژدا پشکنراو", "پشکنراو", "بەرواری پشکنین تۆمار نەکراوە", "تۆمار", "لاوەکی", "ڕێنمایی", "نەخشەی داپۆشین و متمانە", "ڕاپۆرتکردنی هەڵە"),
     }
     _GOV_DOMAINS = (
         ".gov.ae", "khda.gov.ae", "adek.gov.ae", "spea.shj.ae", "dha.gov.ae", "doh.gov.ae",
@@ -1718,12 +1729,40 @@ def main():
                 host = host[4:]
             if any(host == sd or host.endswith("." + sd) for sd in _SKIP_DOMAINS):
                 continue
+            _shared = _trust.classify_url(url, "Indicative", _trust_site)
+            if _shared == "Secondary" or any(sd in host for sd in _SEC_DOMAINS):
+                return host, url, "Secondary", "ثانوي", "#fef3c7", "#92400e"
             if any(host == gd or host.endswith(gd) for gd in _GOV_DOMAINS):
                 return host, url, "Official", "رسمي", "#e6f4f1", "#0f766e"
-            if any(sd in host for sd in _SEC_DOMAINS):
-                return host, url, "Secondary", "ثانوي", "#fef3c7", "#92400e"
             return host, url, "Official site", "الموقع الرسمي", "#e8f1f8", "#0f4c81"
         return domain, f"https://{domain}/data.html", "Indicative", "استرشادي", "#f1f5f9", "#475569"
+
+    _ledger_dates = {}
+    _ledger_default = None
+    if _trust_site in _trust.DATASETS:
+        with open(os.path.join(ROOT, _trust.DATASETS[_trust_site][1]), encoding="utf-8") as _f:
+            _ld = json.load(_f)
+        _lmta = _ld.get("meta", {}) if isinstance(_ld, dict) else {}
+        _ledger_default = _trust.parse_date((_lmta or {}).get("checked")) or _trust.parse_date(_ld.get("checked") if isinstance(_ld, dict) else None)
+        for _r in _trust.dataset_rows(_ld, _trust.DATASETS[_trust_site][2]):
+            _id = _r.get("id") or _r.get("slug")
+            if _id and _r.get("checked"):
+                _ledger_dates[str(_id)] = _trust.parse_date(_r.get("checked"))
+
+    def _ledger_date_text(sub, page_html, lc):
+        d = _ledger_default
+        slug = os.path.splitext(os.path.basename(sub))[0]
+        if slug in _ledger_dates:
+            d = _ledger_dates[slug]
+        if domain == "dubaiguidelines.com":
+            m = re.search(r"Last checked:\s*(\d{4}-\d{2}-\d{2})", page_html)
+            if not m:
+                en_p = os.path.join(ROOT, sub)
+                if os.path.isfile(en_p):
+                    m = re.search(r"Last checked:\s*(\d{4}-\d{2}-\d{2})", open(en_p, encoding="utf-8").read())
+            d = _trust.parse_date(m.group(1)) if m else None
+        labels = _TRUST_LABELS.get(lc, _TRUST_LABELS["en"])
+        return f"{labels[3]} {d.isoformat()}" if d else labels[4]
 
     for rel in html_files:
         _p = os.path.join(ROOT, rel)
@@ -1736,28 +1775,66 @@ def main():
         _base = _sub.split("/")[-1].lower()
 
         # 1. Trust Score banner on data.html
-        if _sub.lower() == "data.html" and domain in _TRUST_BY_DOMAIN and "inf-trust-bar" not in _h:
-            _pct, _note = _TRUST_BY_DOMAIN[domain]
+        if _sub.lower() == "data.html" and domain in _TRUST_BY_DOMAIN:
+            _v = _TRUST_BY_DOMAIN[domain]
+            _L = _TRUST_LABELS.get(_lc, _TRUST_LABELS["en"])
+            _primary = _v["official_gov"] + _v["official_site"]
+            _pct = f'{_v["pct_official_or_primary"]:g}% {_L[1]} ({_primary} / {_v["records"]})'
+            if _v["pct_checked_90d"] is None:
+                _fresh = _L[4]
+            else:
+                _fresh = f'{_v["pct_checked_90d"]:g}% {_L[2]} · {_L[3]} {_v["checked_date"]}'
+            _note = f'{_v["records"]} {_L[5]}'
+            if _v["secondary"]:
+                _note += f' · {_v["secondary"]} {_L[6]}'
+            if _v["indicative"]:
+                _note += f' · {_v["indicative"]} {_L[7]}'
+            _lang_prefix = "" if _lc == "en" else _lc + "/"
             _t_html = (
                 f'<div class="inf-trust-bar" style="max-width:1120px;margin:14px auto;padding:12px 16px;'
                 f'background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;color:#334155;'
                 f'display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">'
-                f'<span><strong>{"درجة الثقة" if _is_ar else "Trust score"}:</strong> {_pct} · '
-                f'{"فحص 100% خلال 90 يوماً" if _is_ar else "100% checked ≤90d"} · '
-                f'{"تم الفحص 2026-12-27" if _is_ar else "Checked 2026-12-27"} ({_note})</span>'
-                f'<span><a href="https://infinitle.com/{"ar/" if _is_ar else ""}coverage.html" style="color:#0f4c81;font-weight:600;text-decoration:none">'
-                f'{"خريطة التغطية" if _is_ar else "Coverage & Trust"}</a> · '
-                f'<a href="https://infinitle.com/{"ar/" if _is_ar else ""}corrections.html" style="color:#0f4c81;text-decoration:none">'
-                f'{"الإبلاغ عن تصحيح" if _is_ar else "Report correction"}</a></span></div>'
+                f'<span><strong>{_L[0]}:</strong> {_pct} · {_fresh} ({_note})</span>'
+                f'<span><a href="https://infinitle.com/{_lang_prefix}coverage.html" style="color:#0f4c81;font-weight:600;text-decoration:none">'
+                f'{_L[8]}</a> · '
+                f'<a href="https://infinitle.com/{_lang_prefix}corrections.html" style="color:#0f4c81;text-decoration:none">'
+                f'{_L[9]}</a></span></div>'
             )
-            if "</header>" in _h:
+            _existing = re.search(r'<div class="inf-trust-bar"[^>]*>.*?</div>', _h, re.S)
+            if _existing:
+                _h = _h[:_existing.start()] + _t_html + _h[_existing.end():]
+                open(_p, "w", encoding="utf-8").write(_h)
+            elif "</header>" in _h:
                 _h = _h.replace("</header>", "</header>\n" + _t_html, 1)
                 open(_p, "w", encoding="utf-8").write(_h)
 
         # 2. Verification Ledger on entity / detail pages
+        elif ("/" in _sub or _base not in _TOP_PAGES) and "inf-vledger" in _h:
+            _existing_ledger = re.search(r'<aside class="inf-vledger".*?</aside>', _h, re.S)
+            if _existing_ledger:
+                _ledger = _existing_ledger.group(0)
+                _lm = re.search(r'<a href="([^"]+)"[^>]*>(.*?)</a>', _ledger, re.S)
+                if _lm:
+                    _lu = html.unescape(_lm.group(1))
+                    _lt = _trust.classify_url(_lu, "Indicative", _trust_site)
+                    if _lt == "Secondary":
+                        _new_label = {"en": "Secondary", "ar": "ثانوي", "fr": "Secondaire", "tr": "İkincil", "ckb": "لاوەکی"}.get(_lc, "Secondary")
+                        _ledger2 = re.sub(r'<span style="background:[^"]*;padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px">.*?</span>',
+                                          f'<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px">{_new_label}</span>', _ledger, flags=re.S)
+                        if _ledger2 != _ledger:
+                            _h = _h[:_existing_ledger.start()] + _ledger2 + _h[_existing_ledger.end():]
+                            open(_p, "w", encoding="utf-8").write(_h)
+
         elif ("/" in _sub or _base not in _TOP_PAGES) and "inf-vledger" not in _h:
             _host, _surl, _lbl_en, _lbl_ar, _bg, _fg = _classify_source(_h)
             _lbl = _lbl_ar if _is_ar else _lbl_en
+            _ledger_tr = {
+                "fr": {"Official": "Officiel", "Official site": "Site officiel", "Secondary": "Secondaire", "Indicative": "Indicatif"},
+                "tr": {"Official": "Resmî", "Official site": "Resmî site", "Secondary": "İkincil", "Indicative": "Gösterge niteliğinde"},
+                "ckb": {"Official": "فەرمی", "Official site": "ماڵپەڕی فەرمی", "Secondary": "لاوەکی", "Indicative": "ڕێنمایی"},
+            }
+            if _lc in _ledger_tr:
+                _lbl = _ledger_tr[_lc].get(_lbl_en, _lbl_en)
             _v_html = (
                 f'<aside class="inf-vledger" aria-label="Verification ledger" '
                 f'style="max-width:1120px;margin:18px auto 12px;padding:10px 14px;background:#ffffff;'
@@ -1765,7 +1842,7 @@ def main():
                 f'display:flex;flex-wrap:wrap;gap:8px;align-items:center">'
                 f'<span><strong>{"سجل التحقق" if _is_ar else "Verification ledger"}:</strong> '
                 f'{"المصدر" if _is_ar else "Source"}: <a href="{_surl}" target="_blank" rel="noopener" style="color:#0f4c81">{_host}</a></span>'
-                f'<span>· {"تم الفحص 2026-12-27" if _is_ar else "Checked 2026-12-27"} ·</span>'
+                f'<span>· {_ledger_date_text(_sub, _h, _lc)} ·</span>'
                 f'<span style="background:{_bg};color:{_fg};padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px">{_lbl}</span>'
                 f'<span style="margin-inline-start:auto"><a href="https://infinitle.com/{"ar/" if _is_ar else ""}corrections.html" style="color:#64748b;text-decoration:none">'
                 f'{"الإبلاغ عن تصحيح ↗" if _is_ar else "Report correction ↗"}</a></span></aside>'
@@ -1776,6 +1853,21 @@ def main():
             elif "<footer" in _h:
                 _h = _h.replace("<footer", _v_html + "\n<footer", 1)
                 open(_p, "w", encoding="utf-8").write(_h)
+
+    # Keep the uaefz.ae data-page authority count aligned with the computed trust score.
+    if domain == "uaefz.ae":
+        _uz = _TRUST_BY_DOMAIN[domain]
+        for _lc2 in ("en", "ar", "fr", "tr", "ckb"):
+            _dp = os.path.join(ROOT, "data.html" if _lc2 == "en" else os.path.join(_lc2, "data.html"))
+            if not os.path.isfile(_dp):
+                continue
+            _dh = open(_dp, encoding="utf-8").read()
+            _new, _n = re.subn(
+                r'(<div class="data-kpi"><b>)\d+ / \d+(</b><span>[^<]*emaarmalls\.ae[^<]*</span></div>)',
+                lambda m: m.group(1) + f'{_uz["official_gov"] + _uz["official_site"]} / {_uz["records"]}' + m.group(2),
+                _dh, count=1)
+            if _new != _dh:
+                open(_dp, "w", encoding="utf-8").write(_new)
 
     # Build-time safety checks (Items 1 & 9): fail if Python dict reprs or stale site counts exist
     bad_dict = []
