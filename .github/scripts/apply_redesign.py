@@ -2010,6 +2010,8 @@ def main():
         _proof_sys.path.insert(0, _proof_dir)
     from dataset_proof import apply_dataset_proof
     apply_dataset_proof(ROOT)
+    from geo_build import apply_geo
+    apply_geo(ROOT, domain)
 
     # Build-time safety checks (Items 1 & 9): fail if Python dict reprs or stale site counts exist
     bad_dict = []
