@@ -1124,7 +1124,7 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
         f'<div class="f-stats" data-inf-stats="1" hidden></div>\n'
         f'<div class="f-bottom"><span>© 2026 {E(domain)} · Infinitle</span><span>{t["foot_net"]}</span></div>\n'
         f'</div>\n</footer>\n'
-        f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261226-ml2" data-site="{cfg["id"]}" data-lang="{t["lang"]}"></script>\n'
+        f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261227-r3" data-site="{cfg["id"]}" data-lang="{t["lang"]}"></script>\n'
         f'{NL_SUBMIT_JS}{NET_STATS_JS}{extra_scripts}</body>\n</html>\n'
     )
 
@@ -1655,12 +1655,23 @@ def main():
             with open(_p, "w", encoding="utf-8") as _f:
                 _f.write(_synced)
         count += 1
-    # Compute actual EN, AR and total page counts from built HTML files (Item 22)
-    en_n = sum(1 for r in html_files if not r.startswith(("ar/", "fr/", "tr/", "ckb/")))
-    ar_n = sum(1 for r in html_files if r.startswith("ar/"))
-    tot_n = len(html_files)
-    cov_en = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">Published pages: {en_n} EN · {ar_n} AR ({tot_n} across 5 languages) · Measured 2026-12-27</div>'
-    cov_ar = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">الصفحات المنشورة: {en_n} بالإنجليزية · {ar_n} بالعربية ({tot_n} عبر 5 لغات) · قياس 2026-12-27</div>'
+    # Update sitemap first so footer counts match sitemap.xml and infinitle.com hub identically (Item 7)
+    update_sitemap_langs(domain, gen_langs)
+    sm_p = os.path.join(ROOT, "sitemap.xml")
+    if os.path.exists(sm_p):
+        _locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", open(sm_p, encoding="utf-8", errors="replace").read())
+        en_n = ar_n = 0
+        for _u in _locs:
+            _path = re.sub(r"^https?://[^/]+", "", _u)
+            if _path.startswith("/ar/") or _path == "/ar": ar_n += 1
+            elif not _path.startswith(("/fr/", "/tr/", "/ckb/")) and _path not in ("/fr", "/tr", "/ckb"): en_n += 1
+        tot_n = len(_locs)
+    else:
+        en_n = sum(1 for r in html_files if not r.startswith(("ar/", "fr/", "tr/", "ckb/")))
+        ar_n = sum(1 for r in html_files if r.startswith("ar/"))
+        tot_n = len(html_files)
+    cov_en = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">Published sitemap pages: {en_n} EN · {ar_n} AR ({tot_n:,} across 5 languages) · Measured 2026-12-27</div>'
+    cov_ar = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">صفحات خريطة الموقع المنشورة: {en_n} بالإنجليزية · {ar_n} بالعربية ({tot_n:,} عبر 5 لغات) · قياس 2026-12-27</div>'
     for rel in html_files:
         _p = os.path.join(ROOT, rel)
         _h = open(_p, encoding="utf-8", errors="replace").read()
@@ -1684,7 +1695,6 @@ def main():
     if bad_stale:
         raise SystemExit(f"BUILD CHECK FAILED on {domain}: stale site-count string found in {bad_stale[:5]}")
 
-    update_sitemap_langs(domain, gen_langs)
     print(f"{domain}: redesigned {count} HTML pages cleanly (EN={en_n}, AR={ar_n}, total={tot_n}; langs: en, ar" + (", " + ", ".join(gen_langs) if gen_langs else "") + ").")
 
 if __name__ == "__main__":
