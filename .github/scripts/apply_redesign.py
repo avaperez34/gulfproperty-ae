@@ -1053,7 +1053,7 @@ def build_head(domain, cfg, lang, depth_root, title, seo_extra, rel_path="index.
         f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">\n'
         f'<link rel="apple-touch-icon" href="https://infinitle.com/assets/img/apple-touch-icon.png">\n'
         f'{font_html}'
-        f'<link rel="stylesheet" href="https://infinitle.com/assets/css/infinitle-agent-widget.css?v=20261226-ml2">\n'
+        f'<link rel="stylesheet" href="https://infinitle.com/assets/css/infinitle-agent-widget.css?v=20261227-mobile1">\n'
         f'{seo_clean}\n{hreflangs}\n'
         f'<style>{CSS}\n{tokens}</style>\n'
         f'</head>\n<body>\n'
@@ -2012,6 +2012,9 @@ def main():
     apply_dataset_proof(ROOT)
     from geo_build import apply_geo
     apply_geo(ROOT, domain)
+
+    from mobile_nav import apply_mobile_nav
+    apply_mobile_nav(ROOT, domain)
 
     # Build-time safety checks (Items 1 & 9): fail if Python dict reprs or stale site counts exist
     bad_dict = []
