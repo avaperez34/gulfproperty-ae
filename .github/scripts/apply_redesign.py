@@ -2004,6 +2004,12 @@ def main():
                 open(_dp, "w", encoding="utf-8").write(_new)
 
     apply_dataset_licenses(ROOT)
+    import sys as _proof_sys
+    _proof_dir = os.path.join(str(ROOT), ".github", "scripts")
+    if _proof_dir not in _proof_sys.path:
+        _proof_sys.path.insert(0, _proof_dir)
+    from dataset_proof import apply_dataset_proof
+    apply_dataset_proof(ROOT)
 
     # Build-time safety checks (Items 1 & 9): fail if Python dict reprs or stale site counts exist
     bad_dict = []
