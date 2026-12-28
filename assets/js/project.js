@@ -30,7 +30,7 @@
           <tr><th>Status</th><td>${p.status?e(p.status):'<span class="np">Not published</span>'}</td></tr>
           <tr><th>Starting price</th><td>${p.price_from?`<b>${e(GP.money(p))}</b> <span class="price-usd">${GP.usd(p)}</span>`:'<span class="np">Not published</span>'}</td></tr>
           <tr><th>Handover / completion</th><td>${GP.handoverHTML(p)}</td></tr>
-          <tr><th>Source</th><td><a href="${e(p.source)}" target="_blank" rel="noopener nofollow">${e(p.source_host)} ↗</a></td></tr>
+          <tr><th>${/wikipedia\.org|gulfconstructiononline\.com/.test(p.source)?'No verified website':'Official developer page'}</th><td><a href="${e(p.source)}" target="_blank" rel="noopener nofollow">${/wikipedia\.org|gulfconstructiononline\.com/.test(p.source)?'Source: ':''}${e(p.source_host)} ↗</a> <span style="color:var(--muted)">· checked 2026-12-28</span></td></tr>
         </table>
       </div>
       ${similar.length?`<h3 style="margin:40px 0 16px">More in ${e(p.city)} and from ${e(p.developer)}</h3><div class="similar">${similar.map(GP.card).join('')}</div>`:''}
@@ -45,9 +45,9 @@
         <div style="font-size:18px;font-weight:700;color:var(--ink)">${GP.handoverHTML(p)}</div>
         <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
         <button class="btn gold" id="cmp-btn"></button>
-        <a class="btn" href="${e(p.source)}" target="_blank" rel="noopener nofollow">View source ↗</a>
+        <a class="btn" href="${e(p.source)}" target="_blank" rel="noopener nofollow">${/wikipedia\.org|gulfconstructiononline\.com/.test(p.source)?'View source ↗':'Official developer page ↗'}</a>
       </div>
-      <div class="panel note">Details are recorded only as published by the source linked above, checked on ${e(meta.generated)}. Prices and dates change; always confirm with the developer or a RERA/REGA-licensed broker before buying.</div>
+      <div class="panel note">Details are recorded only as published by the source linked above, links checked 2026-12-28. Prices and dates change; always confirm with the developer or a RERA/REGA-licensed broker before buying.</div>
     </aside>
   </div></section>`;
   const pageUrl='https://gulfproperty.ae'+(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'project/'+encodeURIComponent(p.id)+'.html';
@@ -61,7 +61,7 @@
   if(p.city) addr.addressLocality=p.city;
   if(p.area) addr.addressRegion=p.area;
   const ld={'@context':'https://schema.org','@type':typ,name:p.name,url:pageUrl,address:addr};
-  if(p.source) ld.sameAs=p.source;
+  if(p.source && !/wikipedia\.org|gulfconstructiononline\.com/.test(p.source)) ld.sameAs=p.source;
   const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
     {'@type':'ListItem','position':1,name:'Home',item:'https://gulfproperty.ae/'},
     {'@type':'ListItem','position':2,name:p.country,item:'https://gulfproperty.ae/index.html?country='+encodeURIComponent(p.country)+'#directory'},

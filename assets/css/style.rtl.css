@@ -225,3 +225,9 @@ html[dir=rtl] *{letter-spacing:0!important}
 html[dir=rtl] a[href^="tel:"],html[dir=rtl] a[href^="mailto:"],html[dir=rtl] .ltr{direction:ltr;unicode-bidi:isolate}
 html[dir=rtl] .inf-net-list,html[dir=rtl] .network{direction:rtl}
 html[dir=rtl] .inf-legal,html[dir=rtl] .inf-contact{direction:rtl}
+
+/* Batch B 2026-12-28: entities first, visible links (design preserved) */
+.entity-links{font-size:14.5px;line-height:1.65;margin:12px 0;padding:10px 14px;border:1px solid var(--line,#ddd);border-radius:10px}
+.entity-links a,.entity-link a,.checked-note a,.src a,.src-list a,.sources a,td a:not(.btn),.panel a:not(.btn):not(.rel),.contact a{text-decoration:underline;text-underline-offset:3px}
+.entity-link{font-size:13px;margin:6px 0}
+.checked-note{font-size:13.5px;opacity:.85;margin:14px 0}
