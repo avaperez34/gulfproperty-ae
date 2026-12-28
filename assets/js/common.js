@@ -40,6 +40,7 @@ const GP = (() => {
       <div class="body"><h3><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}project/${p.id}.html">${esc(p.name)}</a></h3>
       <div class="loc">${esc([p.area,p.city].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '))}</div>
       <div class="dev">${esc(p.developer)}</div>
+      <div class="entity-link">${/wikipedia\.org|gulfconstructiononline\.com/.test(p.source)?'<span class="np">No verified website</span> · ':''}<a href="${esc(p.source)}" target="_blank" rel="noopener">${/wikipedia\.org|gulfconstructiononline\.com/.test(p.source)?'Source ↗':'Official developer page ↗'}</a></div>
       <div class="types">${p.types.slice(0,4).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
       <div class="meta"><div><small>Starting price</small><b>${priceHTML(p)}</b></div><div><small>Handover</small><b>${handoverHTML(p)}</b></div></div></div>
       <div class="foot"><label class="cmp-toggle"><input type="checkbox" data-cmp="${p.id}" ${inCmp?'checked':''}> Compare</label><a class="more" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}project/${p.id}.html">Details →</a></div>
