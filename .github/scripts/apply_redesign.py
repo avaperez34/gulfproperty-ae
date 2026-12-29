@@ -1300,6 +1300,7 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
         f'<p style="margin-top:14px"><a class="more" href="{about_href}">{t["about_link"]}</a></p></div>\n'
         f'<ul class="pillars">{pillars}</ul>\n</div>\n</div>\n</section>\n'
         f'{build_newsletter_section(domain, lang)}'
+        '<div id="wa-neighbourhood-map"></div><script src="https://infinitle.com/assets/js/wa-map-widget.js" defer></script>'
         f'{build_network_section(domain, lang)}</main>\n'
     )
     dir_photo_js = build_directory_photo_js(domain, lang) if dir_sec else ""
