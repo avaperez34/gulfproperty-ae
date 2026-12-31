@@ -397,8 +397,7 @@ CSS = CSS + "\n" + EXTRA_CSS
 
 LOGO_PICTURE = (
     '<picture>'
-        '<img class="brand-logo ghost-logo" src="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231" '
-    'srcset="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231 1x, https://infinitle.com/assets/img/infinitle-badger-2x.png 2x" '
+        '<img class="brand-logo ghost-logo" src="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231" ' '
     'alt="" width="85" height="36" decoding="async">'
     '</picture>'
 )
