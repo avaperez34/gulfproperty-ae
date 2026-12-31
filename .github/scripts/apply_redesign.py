@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Universal Infinitle network redesign transformer (GitHub Actions Pages build step).
-Applies the approved white square-tile design + shared honey-badger logo to any of the
+Applies the approved white square-tile design + shared Ghost logo to any of the
 19 Infinitle network sites while preserving all URLs, SEO, GA4, Web3Forms, AR RTL,
 interactive directory scripts, and real content.
 """
@@ -15,6 +15,12 @@ CSS = open(CSS_PATH, encoding="utf-8").read()
 WEB3_KEY = "cd554eef-a021-4449-85c1-b8b4f5ebd660"
 
 EXTRA_CSS = """
+/* Ghost logo (Perez) — black/silver/white, light float animation */
+@keyframes ghostFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+.brand-logo,.iaw-logo-svg,.ghost-logo,.brand img[src*="logo.svg"],.brand img[src*="ghost"],img[src*="mark.svg"]{animation:ghostFloat 3.2s ease-in-out infinite;will-change:transform}
+.brand-logo,.ghost-logo{width:44px!important;height:36px!important;object-fit:cover;border-radius:10px;background:#000;flex:none}
+@media (prefers-reduced-motion:reduce){.brand-logo,.iaw-logo-svg,.ghost-logo,.brand img{animation:none!important}}
+
 .nl-sec{padding:40px 0;background:var(--accent-soft,#F4F7FA);border-top:1px solid var(--line,#E6E8EC);border-bottom:1px solid var(--line,#E6E8EC)}
 .nl-box{background:#fff;border:1px solid var(--line,#E6E8EC);border-top:3px solid var(--accent);border-radius:14px;padding:24px 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
 .nl-box h2{margin:4px 0 8px;font-size:clamp(20px,2.6vw,26px);line-height:1.25}
@@ -391,9 +397,8 @@ CSS = CSS + "\n" + EXTRA_CSS
 
 LOGO_PICTURE = (
     '<picture>'
-    '<source type="image/webp" srcset="https://infinitle.com/assets/img/infinitle-badger-1x.webp 1x, https://infinitle.com/assets/img/infinitle-badger-2x.webp 2x">'
-    '<img class="brand-logo" src="https://infinitle.com/assets/img/infinitle-badger-1x.png" '
-    'srcset="https://infinitle.com/assets/img/infinitle-badger-1x.png 1x, https://infinitle.com/assets/img/infinitle-badger-2x.png 2x" '
+        '<img class="brand-logo ghost-logo" src="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231" '
+    'srcset="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231 1x, https://infinitle.com/assets/img/infinitle-badger-2x.png 2x" '
     'alt="" width="85" height="36" decoding="async">'
     '</picture>'
 )
