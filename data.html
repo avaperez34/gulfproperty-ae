@@ -122,6 +122,60 @@ button,.btn,.btn-primary{color:#000!important}
 .btn-ghost,button.ghost,.btn.ghost,.pill-btn,.chip-btn,.filter-pill,.tab,.seg button,.btn-line{color:#f5f7fa!important}
 .pill-btn.active,.chip-btn.active,.tab.active,.filter-pill.active,.seg button.active{color:#000!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><style data-ghost-contrast="20261231b">
+/* Ghost contrast fix (ghost-contrast-20261231b): pills/chips/badges/tags/meta were too
+   bright/light on black. Strong dark pills, dark table buttons, readable muted text,
+   dark inputs. Design only, appended last, !important beats inline pill styles. */
+html:root{color-scheme:dark;--muted:#aeb8c2!important;--muted-2:#aeb8c2!important;--mutedd:#aeb8c2!important;--ink-3:#c3ccd6!important;--ink3:#c3ccd6!important;--line:#3a4249!important;--line-strong:#4a545f!important;--accent-soft:#161a1f!important}
+/* --- pills / chips / badges / tags / meta: dark, never light --- */
+.pill,.chip,.badge,.tag,.meta-pill,.card-tag,.chip-tag,.pill-btn,.chip-btn,.filter-pill,.tab,.seg button,.status,.cmp-count,.count-badge,.label-chip,.active-tags span,.meta span,.data-meta span,.f-net li a,.f-net li span,.langs a,.menu-langs a,.lang,.lang-switch span,.lang-switch a,
+[class*="pill"],[class*="chip"],[class*="badge"],[class*="-tag"],[class*="tag-"],[class*="-meta"],[class*="meta-"]{
+background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;box-shadow:none!important;opacity:1!important;text-shadow:none!important}
+.pill a,.chip a,.badge a,.tag a,.meta a,.data-meta a,[class*="pill"] a,[class*="chip"] a,[class*="badge"] a{color:#e8edf2!important}
+.pill:hover,.chip:hover,.badge:hover,.tag:hover,.pill-btn:hover,.chip-btn:hover,.filter-pill:hover,.tab:hover,.seg button:hover,.langs a:hover,.menu-langs a:hover{
+background:#20262e!important;color:#fff!important;border-color:#5a6572!important}
+/* active/selected pill states: dark raised, light border — no bright silver fill */
+.pill.active,.chip.active,.pill-btn.active,.chip-btn.active,.filter-pill.active,.tab.active,.seg button.active,.seg button[aria-pressed="true"],
+.pill[aria-pressed="true"],.chip[aria-pressed="true"],.filter-pill[aria-pressed="true"],.tab[aria-selected="true"],
+.langs a[aria-current="page"],.menu-langs a[aria-current="page"],.lang-switch [aria-current],.f-net li span[aria-current],
+[class*="pill"].active,[class*="chip"].active,[class*="pill"][aria-pressed="true"],[class*="chip"][aria-pressed="true"]{
+background:#232a33!important;background-image:none!important;color:#fff!important;border:1px solid #8b95a5!important;box-shadow:none!important}
+/* --- buttons: dark (incl. table buttons + CTA pills), no bright silver gradient --- */
+button,.btn,.btn-primary,.btn-cta,.btn-ghost,.btn-line,button.ghost,.search button,.form button,.contact-form button,.nl-row button,.f-nl button,.data-callout a,
+td button,td .btn,td a[class*="btn"],th button,.tbl button,.tbl .btn,.cmp button,.cmp .btn,.cmp-table button,.stable button,table.t button,table button,table .btn{
+background:#1c2128!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;box-shadow:none!important}
+button:hover,.btn:hover,.btn-primary:hover,.btn-cta:hover,td button:hover,td .btn:hover,table button:hover,table .btn:hover{
+background:#28303a!important;color:#fff!important;border-color:#8b95a5!important;filter:none!important}
+.menu-btn,.menu summary{background:#0d1014!important;color:#e8edf2!important;border-color:#3a4249!important}
+.skip{background:#232a33!important;color:#fff!important;border:1px solid #8b95a5!important}
+/* --- muted / secondary text: at least #aeb8c2 on black, no opacity dimming --- */
+.muted,.small,small,.meta,.data-meta,.lead,.hero-lead,.crumbs,.breadcrumb,.f-bottom,.f-about p,.sec-head p,.tile p,.card-item p,.about p,.net-tile small,.nl-box p,.nl-consent,.f-nl-copy,figcaption,time,.sub,.subtitle,.desc,.note,.hint,.caption,td small,.prose small{
+color:#b8c2cd!important;opacity:1!important}
+p,li,td,dd{color:#dbe2ea}
+td{color:#dbe2ea!important}
+.eyebrow{color:#c3ccd6!important}
+/* --- inputs: dark --- */
+input,select,textarea,.search input,.form input,.form textarea,.form select,.contact-form input,.contact-form textarea,.contact-form select,.nl-row input[type=email],.f-nl input[type=email],.data-tools input[type=search]{
+background:#0d1014!important;color:#e8edf2!important;border:1px solid #3a4249!important;color-scheme:dark;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#aeb8c2!important;opacity:1!important}
+option{background:#0d1014!important;color:#e8edf2!important}
+input:focus,select:focus,textarea:focus{border-color:#8b95a5!important;outline:2px solid rgba(232,237,242,.55)!important;outline-offset:1px}
+:focus-visible{outline:2px solid #e8edf2!important;outline-offset:2px!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* specificity armour: deployed inline Ghost uses body main .pill-btn.active (bright #f5f5f7) */
+html body main .pill,html body main .chip,html body main .badge,html body main .tag,html body main .pill-btn,html body main .chip-btn,html body main .filter-pill,html body main .tab,html body main .seg button,html body main .status,html body main .meta span,html body main .data-meta span,html body .pill,html body .chip,html body .badge,html body .tag,html body .pill-btn,html body .chip-btn,html body .filter-pill,html body .tab,html body [class*="pill"],html body [class*="chip"],html body [class*="badge"],html body main [class*="pill"],html body main [class*="chip"],html body main [class*="badge"]{
+background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;box-shadow:none!important;opacity:1!important}
+html body main .pill-btn.active,html body main .chip-btn.active,html body main .filter-pill.active,html body main .tab.active,html body main .seg button.active,html body main .pill.active,html body main .chip.active,html body .pill-btn.active,html body .chip-btn.active,html body .tab.active,html body .seg button.active,html body main [class*="pill"].active,html body main [class*="chip"].active,html body [class*="pill"].active,html body [class*="chip"].active,html body main .langs a[aria-current="page"],html body .langs a[aria-current="page"],html body .menu-langs a[aria-current="page"]{
+background:#232a33!important;background-image:none!important;color:#fff!important;border:1px solid #8b95a5!important;box-shadow:none!important}
+html body main button,html body main .btn,html body main .btn-primary,html body main .btn-cta,html body main td button,html body main td .btn,html body main table button,html body main table .btn,html body button.btn,html body .btn-primary,html body .btn-cta,html body td button,html body td .btn{
+background:#1c2128!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important;box-shadow:none!important}
+html body main button:hover,html body main .btn:hover,html body main td button:hover,html body .btn-primary:hover,html body .btn-cta:hover{
+background:#28303a!important;color:#fff!important;border-color:#8b95a5!important}
+html body main .muted,html body main .small,html body main small,html body main .meta,html body main .lead,html body .muted,html body .small,html body small,html body .meta,html body .data-meta{
+color:#b8c2cd!important;opacity:1!important}
+html body main input,html body main select,html body main textarea,html body input,html body select,html body textarea{
+background:#0d1014!important;color:#e8edf2!important;border:1px solid #3a4249!important}
+html body .skip{background:#232a33!important;color:#fff!important;border:1px solid #8b95a5!important}
 </style></head>
 <body>
 <main id="main">
