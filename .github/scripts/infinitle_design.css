@@ -282,3 +282,5 @@ main .inf-net,main .inf-network{display:none}
 .brand-logo,.iaw-logo-svg,.ghost-logo,.brand img[src*="logo.svg"],.brand img[src*="ghost"],img[src*="mark.svg"]{animation:ghostFloat 3.2s ease-in-out infinite;will-change:transform}
 .brand-logo,.ghost-logo{width:44px!important;height:36px!important;object-fit:cover;border-radius:10px;background:#000;flex:none}
 @media (prefers-reduced-motion:reduce){.brand-logo,.iaw-logo-svg,.ghost-logo,.brand img{animation:none!important}}
+
+.brand-logo{display:none!important}

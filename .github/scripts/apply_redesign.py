@@ -18,7 +18,8 @@ EXTRA_CSS = """
 /* Ghost logo (Perez) — black/silver/white, light float animation */
 @keyframes ghostFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
 .brand-logo,.iaw-logo-svg,.ghost-logo,.brand img[src*="logo.svg"],.brand img[src*="ghost"],img[src*="mark.svg"]{animation:ghostFloat 3.2s ease-in-out infinite;will-change:transform}
-.brand-logo,.ghost-logo{width:44px!important;height:36px!important;object-fit:cover;border-radius:10px;background:#000;flex:none}
+.brand-logo{display:none!important}
+.ghost-logo{width:44px!important;height:36px!important;object-fit:cover;border-radius:10px;background:#000;flex:none}
 @media (prefers-reduced-motion:reduce){.brand-logo,.iaw-logo-svg,.ghost-logo,.brand img{animation:none!important}}
 
 .nl-sec{padding:40px 0;background:var(--accent-soft,#F4F7FA);border-top:1px solid var(--line,#E6E8EC);border-bottom:1px solid var(--line,#E6E8EC)}
@@ -395,21 +396,39 @@ def build_data_callout(domain, lang):
 CSS = CSS + "\n" + EXTRA_CSS
 
 
-LOGO_PICTURE = (
-    '<picture>'
-        '<img class="brand-logo ghost-logo" src="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231" ' '
-    'alt="" width="85" height="36" decoding="async">'
-    '</picture>'
-)
 
-INF_LOGO = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 48" aria-hidden="true"><defs><linearGradient id="iawF" x1="0" y1="0" x2="1" y2="0">'
-    '<stop offset="0" stop-color="#38E1FF"/><stop offset=".55" stop-color="#7FA8FF"/><stop offset="1" stop-color="#E8C26A"/></linearGradient></defs>'
-    '<path d="M56 24C56 33 46 33 45 33C38 33 30 24 30 24C30 24 22 15 15 15C14 15 4 15 4 24C4 33 14 33 15 33C22 33 30 24 30 24C30 24 38 15 45 15C46 15 56 15 56 24Z" fill="none" stroke="url(#iawF)" stroke-width="3.6" stroke-linejoin="round"/>'
-    '<rect x="27.4" y="21.4" width="5.2" height="5.2" rx="0.94" transform="rotate(45 30 24)" fill="#7FA8FF"/>'
-    '<rect x="53.79" y="21.79" width="4.42" height="4.42" rx="0.8" transform="rotate(45 56 24)" fill="#38E1FF"/>'
-    '<rect x="1.79" y="21.79" width="4.42" height="4.42" rx="0.8" transform="rotate(45 4 24)" fill="#E8C26A"/></svg>'
-)
+def apply_logo_removal_sweep(root):
+    """Perez 2026-12-31: simply remove the old top-left header logo everywhere
+    (text brand remains), strip badger srcset/source residuals from static
+    pages the generator does not rebuild, Ghost in footer network heading,
+    and bump the agent widget version so phones drop the cached infinity
+    floating button. Runs last at deploy; Analytics untouched."""
+    import os as _os, re as _re
+    _ghost = ('<img class="ghost-logo" src="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231" '
+              'alt="" width="44" height="36" style="width:44px;height:36px;object-fit:cover;'
+              'border-radius:10px;background:#000;vertical-align:middle">')
+    for _base, _dirs, _files in _os.walk(root):
+        _dirs[:] = [d for d in _dirs if d not in (".git", ".github", "notrack", "node_modules")]
+        for _name in _files:
+            if not _name.endswith(".html"):
+                continue
+            _fp = _os.path.join(_base, _name)
+            _h = open(_fp, encoding="utf-8", errors="replace").read()
+            _nh = _re.sub(r'<picture>(?:(?!</picture>).)*?(?:brand-logo|infinitle-badger)(?:(?!</picture>).)*?</picture>', '', _h, flags=_re.S | _re.I)
+            _nh = _re.sub(r'<img[^>]*class="[^"]*brand-logo[^"]*"[^>]*>', '', _nh, flags=_re.I)
+            _nh = _re.sub(r'<img[^>]*infinitle-badger[^>]*>', '', _nh, flags=_re.I)
+            _nh = _re.sub(r'<source[^>]*infinitle-badger[^>]*>', '', _nh, flags=_re.I)
+            _nh = _re.sub(r'(<div class="f-net-h">)<svg.*?</svg>', lambda m: m.group(1) + _ghost, _nh, flags=_re.S | _re.I)
+            _nh = _nh.replace('infinitle-agent-widget.css?v=20261227-mobile1', 'infinitle-agent-widget.css?v=20261231-ghost2')
+            _nh = _nh.replace('infinitle-agent-widget.css?v=20261231-ghost&', 'infinitle-agent-widget.css?v=20261231-ghost2&')
+            _nh = _nh.replace('infinitle-agent-widget.js?v=20261227-r6', 'infinitle-agent-widget.js?v=20261231-ghost2')
+            _nh = _nh.replace('infinitle-agent-widget.js?v=20261231-ghost"', 'infinitle-agent-widget.js?v=20261231-ghost2"')
+            if _nh != _h:
+                open(_fp, "w", encoding="utf-8").write(_nh)
+
+LOGO_PICTURE = ""  # Perez 2026-12-31: old top-left logo simply removed; text brand remains
+
+INF_LOGO = ('<img class="ghost-logo" src="https://infinitle.com/assets/img/ghost-logo.svg?v=20261231" alt="" width="44" height="36" style="width:44px;height:36px;object-fit:cover;border-radius:10px;background:#000;vertical-align:middle">')  # Ghost replaces old infinity mark
 
 NETWORK = [
     ("infinitle.com", "The network hub", "مركز الشبكة"),
@@ -1059,7 +1078,7 @@ def build_head(domain, cfg, lang, depth_root, title, seo_extra, rel_path="index.
         f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">\n'
         f'<link rel="apple-touch-icon" href="https://infinitle.com/assets/img/apple-touch-icon.png">\n'
         f'{font_html}'
-        f'<link rel="stylesheet" href="https://infinitle.com/assets/css/infinitle-agent-widget.css?v=20261227-mobile1">\n'
+        f'<link rel="stylesheet" href="https://infinitle.com/assets/css/infinitle-agent-widget.css?v=20261231-ghost2">\n'
         f'{seo_clean}\n{hreflangs}\n'
         f'<style>{CSS}\n{tokens}</style>\n'
         f'</head>\n<body>\n'
@@ -1130,7 +1149,7 @@ def build_footer(domain, cfg, lang, depth_lang, extra_scripts=""):
         f'<div class="f-stats" data-inf-stats="1" hidden></div>\n'
         f'<div class="f-bottom"><span>© 2026 {E(domain)} · Infinitle</span><span>{t["foot_net"]}</span></div>\n'
         f'</div>\n</footer>\n'
-        f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261227-r6" data-site="{cfg["id"]}" data-lang="{t["lang"]}"></script>\n'
+        f'<script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js?v=20261231-ghost2" data-site="{cfg["id"]}" data-lang="{t["lang"]}"></script>\n'
         f'{NL_SUBMIT_JS}{NET_STATS_JS}{extra_scripts}</body>\n</html>\n'
     )
 
@@ -2064,6 +2083,7 @@ def main():
     if bad_stale:
         raise SystemExit(f"BUILD CHECK FAILED on {domain}: stale site-count string found in {bad_stale[:5]}")
 
+    apply_logo_removal_sweep(ROOT)
     print(f"{domain}: redesigned {count} HTML pages cleanly (EN={en_n}, AR={ar_n}, total={tot_n}; langs: en, ar" + (", " + ", ".join(gen_langs) if gen_langs else "") + ").")
 
 if __name__ == "__main__":
