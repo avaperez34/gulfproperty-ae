@@ -465,6 +465,47 @@ color:#b8c2cd!important;opacity:1!important}
 html body main input,html body main select,html body main textarea,html body input,html body select,html body textarea{
 background:#0d1014!important;color:#e8edf2!important;border:1px solid #3a4249!important}
 html body .skip{background:#232a33!important;color:#fff!important;border:1px solid #8b95a5!important}
+
+/* Ghost white-card sweep 2026-12-31 (Perez): Agent Majlis white box + every
+   remaining white/light card or container network-wide goes dark with light
+   readable text. Design-only, appended after the contrast block. */
+html body .majlis,html body [class*="majlis"],html body .turn,html body .consensus,
+html body .challenge,html body .callout,html body [class*="callout"],html body .dir,
+html body .empty,html body .band,html body .look,html body .note,html body .pc,
+html body .place,html body .shop,html body .toc,html body .filters,
+html body .disclaimer,html body .f-nl,html body .form,html body .contact-form,
+html body .mk-form,html body form.mk-form,html body .sp-layer,html body .msg,
+html body .facts>div,html body .kv>div,html body .combos>div,html body .value>div,
+html body .svc-list a,html body .retail a,
+html body [class*="white-card"],html body [class*="light-card"],html body [class*="cream"],
+html body div[style*="background:#fff"],html body div[style*="background: #fff"],
+html body div[style*="background:white"],html body div[style*="background: white"],
+html body div[style*="background-color:#fff"],html body div[style*="background-color: #fff"],
+html body section[style*="background:#fff"],html body section[style*="background: #fff"],
+html body section[style*="background:white"],html body article[style*="background:#fff"],
+html body article[style*="background: #fff"],html body article[style*="background:white"],
+html body aside[style*="background:#fff"],html body aside[style*="background:white"],
+html body li[style*="background:#fff"],html body li[style*="background:white"]{background:#12161a!important;background-image:none!important;color:#e8edf2!important;border-color:#3a4249!important;box-shadow:none!important}
+html body .majlis .q,html body .majlis h2,html body .majlis h3,html body .turn b,
+html body .consensus b,html body .challenge b,html body .callout h2,html body .callout h3,
+html body .band h2,html body .band h3,html body .place h3,html body .shop h3,
+html body .look h3,html body .note h3,html body .toc h2,html body .toc h3{color:#ffffff!important}
+html body .majlis p,html body .majlis li,html body .turn p,html body .callout p,
+html body .callout li,html body .band p,html body .band li,html body .place p,
+html body .shop p,html body .look p,html body .note p,html body .empty,
+html body .disclaimer,html body .dir p,html body .dir li,html body .f-nl p,
+html body .form p,html body .contact-form p,html body .msg{color:#dfe5ea!important}
+html body .majlis .p-sub,html body .turn .cite,html body .majlis small,
+html body .turn small,html body .callout small,html body .place small,
+html body .shop small{color:#aeb8c2!important}
+html body .majlis a,html body .turn a,html body .callout a,html body .band a,
+html body .place a,html body .shop a,html body .toc a,html body .dir a{color:#ffffff!important}
+html body .af,html body .bd,html body .ei,html body .nb-count,
+html body .r-Good,html body .r-Outstanding,html body .r-VeryGood,html body .r-Weak,
+html body .r-VeryWeak,html body .r-none,html body .s-mixed,html body .s-np,html body .s-offplan,
+html body .s-planned,html body .key i{background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border:1px solid #3a4249!important}
+html body .skip,html body .skip:focus{background:#161a1f!important;color:#ffffff!important}
+html body .eyebrow::before{background:#c0c6ce!important}
 """
 CSS = CSS + GHOST_CONTRAST_CSS
 
