@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Universal Infinitle network redesign transformer (GitHub Actions Pages build step).
 Applies the approved white square-tile design + shared honey-badger logo to any of the
-18 Infinitle network sites while preserving all URLs, SEO, GA4, Web3Forms, AR RTL,
+19 Infinitle network sites while preserving all URLs, SEO, GA4, Web3Forms, AR RTL,
 interactive directory scripts, and real content.
 """
 import hashlib, html, json, os, re, glob
@@ -193,11 +193,11 @@ NL_COPY = {
     "en": dict(
         ey="Infinitle Network Newsletter",
         h2="Get the shared Infinitle briefing",
-        p="Verified updates from {domain} and all 18 Infinitle network publications: new datasets, updated guides, and key regional shifts.",
+        p="Verified updates from {domain} and all 19 Infinitle network publications: new datasets, updated guides, and key regional shifts.",
         ph="Your email address", btn="Subscribe",
         consent="I agree to receive the Infinitle network newsletter and can unsubscribe anytime.",
         f_t1="Infinitle Network Newsletter",
-        f_t2="Verified updates & new guides across all 18 Infinitle publications.",
+        f_t2="Verified updates & new guides across all 19 Infinitle publications.",
         f_ph="Your email", f_btn="Subscribe",
         f_consent="I agree to receive the newsletter and can unsubscribe anytime.",
         data_t="Data & Methodology",
@@ -207,11 +207,11 @@ NL_COPY = {
     "ar": dict(
         ey="النشرة البريدية الموحّدة",
         h2="اشترك في ملخص شبكة Infinitle",
-        p="تحديثات أسبوعية موثّقة من {domain} وبقية مواقع شبكة Infinitle الـ 18: بيانات جديدة، أدلة محدّثة، وأبرز التحولات في الإمارات.",
+        p="تحديثات أسبوعية موثّقة من {domain} وبقية مواقع شبكة Infinitle الـ 19: بيانات جديدة، أدلة محدّثة، وأبرز التحولات في الإمارات.",
         ph="أدخل بريدك الإلكتروني", btn="اشترك",
         consent="أوافق على استلام النشرة البريدية لشبكة Infinitle ويمكنني إلغاء الاشتراك في أي وقت.",
         f_t1="النشرة البريدية لشبكة Infinitle",
-        f_t2="تحديثات وأدلة موثّقة من مواقع شبكة Infinitle الـ 18.",
+        f_t2="تحديثات وأدلة موثّقة من مواقع شبكة Infinitle الـ 19.",
         f_ph="البريد الإلكتروني", f_btn="اشترك",
         f_consent="أوافق على استلام النشرة ويمكنني إلغاء الاشتراك في أي وقت.",
         data_t="البيانات والمنهجية",
@@ -221,11 +221,11 @@ NL_COPY = {
     "fr": dict(
         ey="Newsletter du réseau Infinitle",
         h2="Recevez le briefing partagé Infinitle",
-        p="Mises à jour vérifiées de {domain} et des 18 publications du réseau Infinitle : nouvelles données, guides actualisés et tendances régionales.",
+        p="Mises à jour vérifiées de {domain} et des 19 publications du réseau Infinitle : nouvelles données, guides actualisés et tendances régionales.",
         ph="Votre adresse e-mail", btn="S'inscrire",
         consent="J'accepte de recevoir la newsletter du réseau Infinitle et je peux me désinscrire à tout moment.",
         f_t1="Newsletter du réseau Infinitle",
-        f_t2="Guides et données vérifiées des 18 publications du réseau Infinitle.",
+        f_t2="Guides et données vérifiées des 19 publications du réseau Infinitle.",
         f_ph="Adresse e-mail", f_btn="S'inscrire",
         f_consent="J'accepte de recevoir la newsletter et je peux me désinscrire à tout moment.",
         data_t="Données et méthodologie",
@@ -235,11 +235,11 @@ NL_COPY = {
     "tr": dict(
         ey="Infinitle Ağı Bülteni",
         h2="Ortak Infinitle özetini alın",
-        p="{domain} ve Infinitle ağındaki 18 yayından doğrulanmış güncellemeler: yeni veri setleri, güncel rehberler ve bölgesel gelişmeler.",
+        p="{domain} ve Infinitle ağındaki 19 yayından doğrulanmış güncellemeler: yeni veri setleri, güncel rehberler ve bölgesel gelişmeler.",
         ph="E-posta adresiniz", btn="Abone ol",
         consent="Infinitle ağı bültenini almayı kabul ediyorum ve istediğim zaman abonelikten çıkabilirim.",
         f_t1="Infinitle Ağı Bülteni",
-        f_t2="Infinitle ağındaki 18 yayından doğrulanmış rehberler ve veriler.",
+        f_t2="Infinitle ağındaki 19 yayından doğrulanmış rehberler ve veriler.",
         f_ph="E-posta adresi", f_btn="Abone ol",
         f_consent="Bülteni almayı kabul ediyorum ve istediğim zaman çıkabilirim.",
         data_t="Veriler ve Metodoloji",
@@ -249,11 +249,11 @@ NL_COPY = {
     "ckb": dict(
         ey="هەواڵنامەی تۆڕی Infinitle",
         h2="پوختەی هاوبەشی Infinitle وەربگرە",
-        p="نوێکارییە پشتڕاستکراوەکان لە {domain} و هەموو ١٨ ماڵپەڕی تۆڕی Infinitle: داتای نوێ، ڕێنمایی نوێکراو و گۆڕانکارییە گرنگەکانی هەرێم.",
+        p="نوێکارییە پشتڕاستکراوەکان لە {domain} و هەموو ١٩ ماڵپەڕی تۆڕی Infinitle: داتای نوێ، ڕێنمایی نوێکراو و گۆڕانکارییە گرنگەکانی هەرێم.",
         ph="ناونیشانی ئیمەیڵەکەت", btn="بەشداربە",
         consent="ڕازیم بە وەرگرتنی هەواڵنامەی تۆڕی Infinitle و هەر کاتێک دەتوانم هەڵیبوەشێنمەوە.",
         f_t1="هەواڵنامەی تۆڕی Infinitle",
-        f_t2="ڕێنمایی و داتای پشتڕاستکراو لە هەموو ١٨ ماڵپەڕی تۆڕی Infinitle.",
+        f_t2="ڕێنمایی و داتای پشتڕاستکراو لە هەموو ١٩ ماڵپەڕی تۆڕی Infinitle.",
         f_ph="ئیمەیڵ", f_btn="بەشداربە",
         f_consent="ڕازیم بە وەرگرتنی هەواڵنامە و هەر کاتێک دەتوانم هەڵیبوەشێنمەوە.",
         data_t="داتا و میتۆدۆلۆژی",
@@ -472,7 +472,7 @@ UI = {
         about_eyebrow="About this site", about_h="Independent, source-cited & part of Infinitle",
         pillars=[("Source-cited", "Compiled from public registries, official portals and named references — see About & Data for scope."),
                  ("Independent editorial", "Not official, not government-affiliated, and no paid rankings."),
-                 ("Connected network", "Part of the 18-site Infinitle network, searchable with Infinitle Agent.")],
+                 ("Connected network", "Part of the 19-site Infinitle network, searchable with Infinitle Agent.")],
         about_link="About & sources",
         net_eyebrow="Infinitle network", net_h="Explore the Infinitle network", net_p="Independent guides across the UAE and the Gulf, all searchable with Infinitle Agent.",
         foot_net="Part of the Infinitle network",
@@ -488,7 +488,7 @@ UI = {
         about_eyebrow="عن هذا الموقع", about_h="مستقل وموثّق المصادر ضمن شبكة Infinitle",
         pillars=[("موثّق المصادر", "مبني على السجلات العامة والبوابات الرسمية والمراجع المذكورة — راجع صفحة البيانات للنطاق والمنهجية."),
                  ("استقلالية تحريرية", "غير رسمي وغير تابع لأي جهة حكومية ودون تصنيفات مدفوعة."),
-                 ("شبكة متكاملة", "جزء من شبكة Infinitle المكوّنة من 18 موقعاً، قابلة للبحث عبر Infinitle Agent.")],
+                 ("شبكة متكاملة", "جزء من شبكة Infinitle المكوّنة من 19 موقعاً، قابلة للبحث عبر Infinitle Agent.")],
         about_link="عن الموقع والمصادر",
         net_eyebrow="شبكة Infinitle", net_h="استكشف شبكة Infinitle", net_p="أدلة مستقلة في الإمارات والخليج، يمكن البحث فيها جميعاً عبر Infinitle Agent.",
         foot_net="جزء من شبكة Infinitle",
@@ -505,7 +505,7 @@ UI = {
         about_eyebrow="À propos de ce site", about_h="Indépendant et sourcé au sein du réseau Infinitle",
         pillars=[("Sources primaires", "Fondé sur les portails officiels, registres et sources directes."),
                  ("Indépendance éditoriale", "Non officiel, sans affiliation gouvernementale et sans classements payants."),
-                 ("Réseau intégré", "Membre du réseau Infinitle de 18 sites, consultable via Infinitle Agent.")],
+                 ("Réseau intégré", "Membre du réseau Infinitle de 19 sites, consultable via Infinitle Agent.")],
         about_link="À propos & sources",
         net_eyebrow="Réseau Infinitle", net_h="Explorer le réseau Infinitle", net_p="Guides indépendants aux Émirats et dans le Golfe, tous consultables via Infinitle Agent.",
         foot_net="Membre du réseau Infinitle",
@@ -524,7 +524,7 @@ UI = {
         about_eyebrow="Bu site hakkında", about_h="Infinitle ağı içinde bağımsız ve kaynaklı",
         pillars=[("Birincil kaynaklar", "Resmi portallar, siciller ve doğrudan birincil kaynaklara dayanır."),
                  ("Editoryal bağımsızlık", "Resmi değildir, devlet bağlantısı yoktur ve ücretli sıralama içermez."),
-                 ("Birleşik ağ", "Infinitle Agent ile aranabilen 18 sitelik Infinitle ağının parçasıdır.")],
+                 ("Birleşik ağ", "Infinitle Agent ile aranabilen 19 sitelik Infinitle ağının parçasıdır.")],
         about_link="Hakkında ve kaynaklar",
         net_eyebrow="Infinitle Ağı", net_h="Infinitle ağını keşfedin", net_p="BAE ve Körfez genelinde bağımsız rehberler; tümü Infinitle Agent üzerinden aranabilir.",
         foot_net="Infinitle ağının parçası",
@@ -543,7 +543,7 @@ UI = {
         about_eyebrow="دەربارەی ئەم ماڵپەڕە", about_h="سەربەخۆ و پشتبەستوو بە سەرچاوە لە تۆڕی Infinitle",
         pillars=[("سەرچاوەی فەرمی", "بنیادنراو لەسەر دەروازە فەرمییەکان، تۆمارەکان و سەرچاوە سەرەکییەکان."),
                  ("سەربەخۆیی سەرنووسەری", "نافەرمی، بێ پەیوەندی بە حکومەت و بێ ڕیزبەندی پارەدار."),
-                 ("تۆڕی یەکگرتوو", "بەشێک لە تۆڕی ١٨ ماڵپەڕی Infinitle، گەڕانی تێدا دەکرێت لە ڕێگەی Infinitle Agent.")],
+                 ("تۆڕی یەکگرتوو", "بەشێک لە تۆڕی ١٩ ماڵپەڕی Infinitle، گەڕانی تێدا دەکرێت لە ڕێگەی Infinitle Agent.")],
         about_link="دەربارە و سەرچاوەکان",
         net_eyebrow="تۆڕی Infinitle", net_h="تۆڕی Infinitle بدۆزەرەوە", net_p="ڕێنمایی سەربەخۆ لە ئیمارات و کەنداو، هەموویان لە ڕێگەی Infinitle Agent دەگەڕێن.",
         foot_net="بەشێک لە تۆڕی Infinitle",
@@ -1359,36 +1359,55 @@ def transform_inner(domain, cfg, rel_path, lang, nav_items):
     open(os.path.join(ROOT, rel_path), "w", encoding="utf-8").write(h)
 
 
-# ---- Infinitle network site 18: update legacy lists and counts at build time ----
+# ---- Infinitle network site 19: update legacy lists and counts at build time ----
 def sync_site18(h, lang):
     import json as _json
     ar = lang == "ar"
     replacements = [
-        ("and all 17 Infinitle UAE publications", "and all 18 Infinitle network publications"),
-        ("from 17 UAE sites in one briefing", "from 18 Infinitle network sites in one briefing"),
-        ("من 17 موقعاً إماراتياً في رسالة واحدة", "من 18 موقعاً في شبكة Infinitle في رسالة واحدة"),
-        ("14-site Infinitle network", "18-site Infinitle network"),
-        ("15-site Infinitle network", "18-site Infinitle network"),
-        ("16-site Infinitle network", "18-site Infinitle network"),
-        ("17-site Infinitle network", "18-site Infinitle network"),
-        ("19-site Infinitle network", "18-site Infinitle network"),
-        ("16 site Infinitle network", "18-site Infinitle network"),
-        ("16-site network", "18-site network"),
-        ("16 sites", "18 sites"),
-        ("17 sites", "18 sites"),
-        ("17-site <strong>Infinitle</strong> network", "18-site <strong>Infinitle</strong> network"),
-        ("17 Independent UAE &amp; Gulf Guides", "18 Independent UAE, Gulf &amp; Middle East Guides"),
-        ("17 Independent UAE & Gulf Guides", "18 Independent UAE, Gulf & Middle East Guides"),
-        ("17 independent UAE &amp; Gulf publications", "18 independent UAE, Gulf &amp; Middle East publications"),
-        ("17 independent uae &amp; gulf publications", "18 independent uae, gulf &amp; middle east publications"),
-        ("17 independent UAE & Gulf publications", "18 independent UAE, Gulf & Middle East publications"),
-        ("17 independent uae & gulf publications", "18 independent uae, gulf & middle east publications"),
-        ("مواقع شبكة Infinitle الـ 17", "مواقع شبكة Infinitle الـ 18"),
-        ("المكوّنة من 17 موقعاً", "المكوّنة من 18 موقعاً"),
-        ("المواقع الـ 17 المستقلة في شبكة", "المواقع الـ 18 المستقلة في شبكة"),
-        ("المواقع الـ 17 المستقلة في شبكة", "المواقع الـ 18 المستقلة في شبكة"),
-        ("شبكة Infinitle — 17 موقعاً مستقلاً في الإمارات والخليج", "شبكة Infinitle — 18 موقعاً مستقلاً في الإمارات والخليج والشرق الأوسط"),
-        ("شبكة Infinitle: 17 دليلاً مستقلاً في الإمارات والخليج", "شبكة Infinitle: 18 دليلاً مستقلاً في الإمارات والخليج والشرق الأوسط"),
+        ("and all 17 Infinitle UAE publications", "and all 19 Infinitle network publications"),
+        ("and all 18 Infinitle network publications", "and all 19 Infinitle network publications"),
+        ("across all 18 Infinitle publications", "across all 19 Infinitle publications"),
+        ("from 17 UAE sites in one briefing", "from 19 Infinitle network sites in one briefing"),
+        ("from 18 Infinitle network sites in one briefing", "from 19 Infinitle network sites in one briefing"),
+        ("من 17 موقعاً إماراتياً في رسالة واحدة", "من 19 موقعاً في شبكة Infinitle في رسالة واحدة"),
+        ("من 18 موقعاً في شبكة Infinitle في رسالة واحدة", "من 19 موقعاً في شبكة Infinitle في رسالة واحدة"),
+        ("14-site Infinitle network", "19-site Infinitle network"),
+        ("15-site Infinitle network", "19-site Infinitle network"),
+        ("16-site Infinitle network", "19-site Infinitle network"),
+        ("17-site Infinitle network", "19-site Infinitle network"),
+        ("18-site Infinitle network", "19-site Infinitle network"),
+        ("16 site Infinitle network", "19-site Infinitle network"),
+        ("18 site Infinitle network", "19-site Infinitle network"),
+        ("16-site network", "19-site network"),
+        ("18-site network", "19-site network"),
+        ("16 sites", "19 sites"),
+        ("17 sites", "19 sites"),
+        ("18 sites", "19 sites"),
+        ("17-site <strong>Infinitle</strong> network", "19-site <strong>Infinitle</strong> network"),
+        ("18-site <strong>Infinitle</strong> network", "19-site <strong>Infinitle</strong> network"),
+        ("17 Independent UAE &amp; Gulf Guides", "19 Independent UAE, Gulf &amp; Middle East Guides"),
+        ("18 Independent UAE, Gulf &amp; Middle East Guides", "19 Independent UAE, Gulf &amp; Middle East Guides"),
+        ("17 Independent UAE & Gulf Guides", "19 Independent UAE, Gulf & Middle East Guides"),
+        ("18 Independent UAE, Gulf & Middle East Guides", "19 Independent UAE, Gulf & Middle East Guides"),
+        ("17 independent UAE &amp; Gulf publications", "19 independent UAE, Gulf &amp; Middle East publications"),
+        ("18 independent UAE, Gulf &amp; Middle East publications", "19 independent UAE, Gulf &amp; Middle East publications"),
+        ("17 independent uae &amp; gulf publications", "19 independent uae, gulf &amp; middle east publications"),
+        ("18 independent uae, gulf &amp; middle east publications", "19 independent uae, gulf &amp; middle east publications"),
+        ("17 independent UAE & Gulf publications", "19 independent UAE, Gulf & Middle East publications"),
+        ("18 independent UAE, Gulf & Middle East publications", "19 independent UAE, Gulf & Middle East publications"),
+        ("17 independent uae & gulf publications", "19 independent uae, gulf & middle east publications"),
+        ("18 independent uae, gulf & middle east publications", "19 independent uae, gulf & middle east publications"),
+        ("مواقع شبكة Infinitle الـ 17", "مواقع شبكة Infinitle الـ 19"),
+        ("مواقع شبكة Infinitle الـ 18", "مواقع شبكة Infinitle الـ 19"),
+        ("المكوّنة من 17 موقعاً", "المكوّنة من 19 موقعاً"),
+        ("المكوّنة من 18 موقعاً", "المكوّنة من 19 موقعاً"),
+        ("المواقع الـ 17 المستقلة في شبكة", "المواقع الـ 19 المستقلة في شبكة"),
+        ("المواقع الـ 17 المستقلة في شبكة", "المواقع الـ 19 المستقلة في شبكة"),
+        ("شبكة Infinitle — 17 موقعاً مستقلاً في الإمارات والخليج", "شبكة Infinitle — 19 موقعاً مستقلاً في الإمارات والخليج والشرق الأوسط"),
+        ("شبكة Infinitle — 18 موقعاً مستقلاً في الإمارات والخليج والشرق الأوسط", "شبكة Infinitle — 19 موقعاً مستقلاً في الإمارات والخليج والشرق الأوسط"),
+        ("المواقع الـ 18 المستقلة في شبكة", "المواقع الـ 19 المستقلة في شبكة"),
+        ("شبكة Infinitle: 17 دليلاً مستقلاً في الإمارات والخليج", "شبكة Infinitle: 19 دليلاً مستقلاً في الإمارات والخليج والشرق الأوسط"),
+        ("شبكة Infinitle: 18 دليلاً مستقلاً في الإمارات والخليج والشرق الأوسط", "شبكة Infinitle: 19 دليلاً مستقلاً في الإمارات والخليج والشرق الأوسط"),
     ]
     for old, new in replacements:
         h = h.replace(old, new)
@@ -1805,8 +1824,8 @@ def main():
         en_n = sum(1 for r in html_files if not r.startswith(("ar/", "fr/", "tr/", "ckb/")))
         ar_n = sum(1 for r in html_files if r.startswith("ar/"))
         tot_n = len(html_files)
-    cov_en = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">Published sitemap pages: {en_n} EN · {ar_n} AR ({tot_n:,} across 5 languages) · Measured 2026-12-27</div>'
-    cov_ar = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">صفحات خريطة الموقع المنشورة: {en_n} بالإنجليزية · {ar_n} بالعربية ({tot_n:,} عبر 5 لغات) · قياس 2026-12-27</div>'
+    cov_en = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">Published sitemap pages: {en_n} EN · {ar_n} AR ({tot_n:,} across 5 languages) · Network: 10,971 sitemap pages · 11,091 pages in agent search · Measured 2026-12-31</div>'
+    cov_ar = f'<div class="f-coverage" style="font-size:12px;color:var(--muted,#64748b);margin-top:8px">صفحات خريطة الموقع المنشورة: {en_n} بالإنجليزية · {ar_n} بالعربية ({tot_n:,} عبر 5 لغات) · الشبكة: 10,971 صفحة في خريطة الموقع · 11,091 صفحة في بحث الوكيل · قياس 2026-12-31</div>'
     for rel in html_files:
         _p = os.path.join(ROOT, rel)
         _h = open(_p, encoding="utf-8", errors="replace").read()
