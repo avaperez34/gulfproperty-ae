@@ -393,7 +393,24 @@ def build_data_callout(domain, lang):
     )
 
 
-CSS = CSS + "\n" + EXTRA_CSS
+GHOST_FINAL_CSS = """
+/* Ghost final layer (ghost-black-20261231): wins over EXTRA_CSS + per-site accent tokens */
+html:root{color-scheme:dark;--accent:#c9ced6!important;--accent-ink:#eef1f5!important;--accent-soft:#171b21!important;--bg:#000!important;--bg-soft:#0d0f12!important;--ink:#f5f7fa!important;--muted:#b4bdc9!important;--line:#2a303b!important;--line-strong:#454f5f!important}
+body,main{background:#000!important;color:#eef1f5!important}
+.site-header,header{background:rgba(0,0,0,.94)!important;color:#f5f7fa!important}
+.site-footer,footer{background:#050607!important;color:#d5dbe4!important}
+.nl-box,.f-nl,.data-callout,.data-kpi,.data-card,.founder-about,.f-stats,.tile,.net-tile,.card,.card-item,.box,.inf-trust-bar,.inf-vledger{background:#101318!important;color:#eef1f5!important;border-color:#2a303b!important}
+.data-hero,.nl-sec,.hero,.page-hero{background:linear-gradient(180deg,#14181f,#000)!important}
+input,select,textarea{background:#0d0f12!important;color:#f5f7fa!important;border-color:#454f5f!important}
+button,.btn-primary,.nl-row button,.f-nl button,.data-callout a{background:linear-gradient(180deg,#f5f7fa,#c9ced6)!important;color:#000!important}
+.langs a,.menu-langs a{background:#0d0f12!important;color:#e8ecf1!important;border-color:#454f5f!important}
+.langs a[aria-current="page"],.menu-langs a[aria-current="page"]{background:#d7dbe0!important;color:#000!important}
+.inf-vledger span[style]{background:#232933!important;color:#eef1f5!important}
+.inf-trust-bar a,.inf-vledger a{color:#fff!important}
+:focus-visible{outline:2px solid #fff!important;outline-offset:2px!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+"""
+CSS = CSS + "\n" + EXTRA_CSS + GHOST_FINAL_CSS
 
 
 
@@ -1122,7 +1139,7 @@ def build_head(domain, cfg, lang, depth_root, title, seo_extra, rel_path="index.
         f'<!doctype html>\n<html lang="{t["lang"]}" dir="{t["dir"]}">\n<head>\n'
         f'<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f'<title>{E(title)}</title>\n'
-        f'<meta name="theme-color" content="#FFFFFF">\n'
+        f'<meta name="theme-color" content="#000000">\n'
         f'<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">\n'
         f'<link rel="apple-touch-icon" href="https://infinitle.com/assets/img/apple-touch-icon.png">\n'
         f'{font_html}'
