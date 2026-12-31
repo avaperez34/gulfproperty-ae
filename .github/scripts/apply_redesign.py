@@ -2046,7 +2046,7 @@ def main():
     # Build-time safety checks (Items 1 & 9): fail if Python dict reprs or stale site counts exist
     bad_dict = []
     bad_stale = []
-    stale_re = re.compile(r"\b(?:14|15|16|17|19)[\s-]site\b", re.I)
+    stale_re = re.compile(r"\b(?:14|15|16|17|18)[\s-]site\b", re.I)
     for rel in html_files:
         _h = open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace").read()
         if "{'" in _h or "{&#x27;" in _h:
